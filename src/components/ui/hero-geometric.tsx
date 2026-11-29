@@ -273,7 +273,13 @@ export function HeroGeometric({
             alpha: true,
             powerPreference: "high-performance",
           }}
-          style={{ width: "100%", height: "100%", display: "block" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "block",
+            pointerEvents: "none",
+            touchAction: "pan-y",
+          }}
         >
           <GradientPlane
             color1={safeColor1}

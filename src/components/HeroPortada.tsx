@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 
 import { AndreaAnimatedLogo } from "@/components/AndreaAnimatedLogo";
 import { HeroGeometric } from "@/components/ui/hero-geometric";
@@ -26,7 +25,7 @@ export function HeroPortada() {
   });
 
   return (
-    <main className="h-[100dvh] min-h-[100dvh] w-full overflow-hidden overflow-x-hidden">
+    <div className="relative z-20 h-[100dvh] min-h-[100dvh] w-full overflow-hidden overflow-x-hidden bg-white">
       <HeroGeometric
         color1="#faa7dc"
         color2="#ffffff"
@@ -102,22 +101,46 @@ export function HeroPortada() {
               pensada para realzar tu esencia.
             </motion.p>
 
-            {/* Primary CTA */}
+            {/* Minimalist Scroll Down Indicator */}
             <motion.div
               {...fadeUp(0.28)}
-              className="mt-6 flex w-full justify-center sm:mt-8"
+              className="mt-7 flex w-full justify-center sm:mt-9"
             >
               <button
                 type="button"
-                aria-label="Reservar cita en Andrea Escobar"
-                className="cta-editorial inline-flex min-h-[52px] w-full max-w-[280px] cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#5E323D]/25 bg-[#2A151B] px-8 text-[0.9375rem] font-medium tracking-[0.02em] text-[#FFF9FB] shadow-[0_14px_34px_-12px_rgba(58,18,32,0.45)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#2A151B] sm:min-h-[56px] sm:w-auto sm:min-w-[232px] sm:px-10 sm:text-base"
+                onClick={() => {
+                  const nextSection = document.getElementById("bienvenida-video");
+                  if (nextSection) {
+                    nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                  } else {
+                    window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+                  }
+                }}
+                aria-label="Desplazar hacia la siguiente sección"
+                className="scroll-cue-btn inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full text-[#1A0B0F] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#1A0B0F] sm:h-16 sm:w-16"
               >
-                <span>Reservar cita</span>
-                <ArrowRight
+                <svg
                   aria-hidden="true"
-                  className="cta-arrow h-4 w-4 shrink-0"
-                  strokeWidth={1.9}
-                />
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  className="scroll-cue-icon h-11 w-10 sm:h-12 sm:w-11"
+                >
+                  <path
+                    d="M5 7L12 14L19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.72"
+                  />
+                  <path
+                    d="M5 15L12 22L19 15"
+                    stroke="currentColor"
+                    strokeWidth="2.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
             </motion.div>
           </div>
@@ -131,7 +154,7 @@ export function HeroPortada() {
           </motion.p>
         </div>
       </HeroGeometric>
-    </main>
+    </div>
   );
 }
 
