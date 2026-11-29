@@ -22,14 +22,13 @@ export interface AndreaAnimatedLogoProps {
 
 /**
  * Logo animado reutilizable de Andrea Escobar con efecto de mapa de calor / metal caliente.
- * Fondo transparente por defecto para montarlo sobre cualquier sección.
+ * Sin ruido ni halo exterior (noise=0, glow=0) para evitar puntitos sobre fondos claros.
  */
 export function AndreaAnimatedLogo({
   className = "w-80 md:w-[420px]",
   colors = ANDREA_PEACH_COLORS,
   background = "transparent",
 }: AndreaAnimatedLogoProps) {
-  // @paper-design/shaders solo acepta hex/rgb/hsl; "transparent" se traduce a #00000000
   const resolvedBackground =
     background.trim().toLowerCase() === "transparent" ? "#00000000" : background;
 
@@ -42,7 +41,8 @@ export function AndreaAnimatedLogo({
       <HeatmapLogo
         image="/logo-andrea.png"
         colors={colors}
-        glow={0.25}
+        glow={0}
+        noise={0}
         background={resolvedBackground}
         className="h-full w-full"
       />

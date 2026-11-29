@@ -85,10 +85,10 @@ export function HeroPortada() {
             {/* Editorial Headline */}
             <motion.h1
               {...fadeUp(0.16)}
-              className="text-balance font-serif text-[clamp(2.1rem,8.4vw,2.85rem)] font-medium leading-[1.03] tracking-[-0.02em] text-[#2A151B] sm:text-[clamp(2.85rem,5.2vw,3.9rem)] lg:text-[clamp(3.3rem,4.4vw,4.35rem)]"
+              className="text-balance font-serif text-[clamp(2.15rem,8.4vw,2.9rem)] font-normal italic leading-[1.06] tracking-[-0.015em] text-[#2A151B] sm:text-[clamp(2.9rem,5.2vw,3.95rem)] lg:text-[clamp(3.35rem,4.4vw,4.4rem)]"
             >
               Tu momento de{" "}
-              <span className="block font-normal italic text-[#6B2D3D]">
+              <span className="block text-[#6B2D3D]">
                 belleza y cuidado
               </span>
             </motion.h1>

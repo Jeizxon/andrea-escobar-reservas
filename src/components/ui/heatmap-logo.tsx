@@ -14,17 +14,6 @@ const ICE = [
   "#ffffff",
 ];
 
-/**
- * Elliptical radial feathering dissolves the halo and subtle shader grain
- * organically into light backgrounds without any visible rectangular edge.
- */
-const RADIAL_FADE =
-  "radial-gradient(ellipse 50% 42% at 50% 50%, black 72%, rgba(0,0,0,0.5) 86%, transparent 100%)";
-const EDGE_FADE = {
-  maskImage: RADIAL_FADE,
-  WebkitMaskImage: RADIAL_FADE,
-} as const;
-
 export interface HeatmapLogoProps {
   /** Logo image URL or data URI. Only its silhouette is used, so any solid mark works. */
   image: string;
@@ -34,6 +23,8 @@ export interface HeatmapLogoProps {
   background?: string;
   /** Strength of the halo around the logo, 0 to 1. */
   glow?: number;
+  /** Granular noise amount, 0 to 1. Defaults to 0 to avoid speckles on light backgrounds. */
+  noise?: number;
   className?: string;
 }
 
@@ -43,6 +34,7 @@ export function HeatmapLogo({
   colors = ICE,
   background = "#00000000",
   glow = 0,
+  noise = 0,
   className,
 }: HeatmapLogoProps) {
   const reduceMotion = usePrefersReducedMotion();
@@ -53,7 +45,6 @@ export function HeatmapLogo({
     <div
       aria-hidden="true"
       className={cn("relative aspect-square w-80", className)}
-      style={EDGE_FADE}
     >
       <Heatmap
         image={image}
@@ -62,7 +53,7 @@ export function HeatmapLogo({
         contour={0.45}
         innerGlow={0.55}
         outerGlow={glow}
-        noise={0.15}
+        noise={noise}
         angle={0}
         scale={0.62}
         speed={reduceMotion ? 0 : 0.6}
