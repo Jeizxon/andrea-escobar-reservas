@@ -4,18 +4,36 @@
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Paleta boutique Andrea Escobar Salón (Salmón del logo y video) */
+  --color-alabaster: #FAF8F5;
+  --color-alabaster-deep: #F3EFE8;
+  --color-surface: #FFFFFF;
+  --color-hairline: #EAE4DC;
+  --color-salmon: #C97F72;
+  --color-salmon-dark: #B4695C;
+  --color-salmon-deep: #7A443B;
+  --color-salmon-video: #F3B1A0;
+  --color-salmon-soft: #FFF1EC;
+  --color-rose: #F3B1A0;
+  --color-rose-dark: #C97F72;
+  --color-rose-soft: #FFF1EC;
+  --color-ink: #262626;
+  --color-muted: #66635E;
 }
 
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overscroll-behavior-x: none;
     overflow-x: clip;
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #2a151b;
-    background-color: #fff6fb;
+    color: #262626;
+    background-color: #FAF8F5;
   }
 
   body {
@@ -23,6 +41,13 @@
     padding: 0;
     min-height: 100dvh;
     overflow-x: clip;
+    color: #262626;
+    background-color: #FAF8F5;
+  }
+
+  ::selection {
+    background-color: #f3b1a045;
+    color: #262626;
   }
 
   button,
@@ -32,6 +57,14 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 }
 
@@ -111,7 +144,7 @@
   border: 0;
 }
 
-/* Minimalist ghost CTA for the spa/salon video hero */
+/* Minimalist ghost CTA */
 .btn-ghost-spa {
   transition:
     transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -133,6 +166,38 @@
   }
 }
 
+/* Seamless infinite editorial marquee (Figma TrustMarquee) */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: editorial-marquee 38s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animate-editorial-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -145,8 +210,12 @@
     transition-duration: 0.01ms !important;
   }
 
-  .scroll-cue-icon {
+  .scroll-cue-icon,
+  .animate-editorial-marquee {
     animation: none !important;
+  }
+
+  .scroll-cue-icon {
     opacity: 0.9;
   }
 }
