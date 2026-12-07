@@ -1,11 +1,27 @@
 import { Quote, Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { TESTIMONIALS } from '@/data/salonData';
+import { useMemo } from 'react';
+import { useSalonStore } from '@/context/SalonStoreContext';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export default function TestimonialsSection() {
   const prefersReducedMotion = useReducedMotion();
+  const { state } = useSalonStore();
+
+  const publishedTestimonials = useMemo(
+    () => state.testimonials.filter((t) => t.published),
+    [state.testimonials],
+  );
+
+  const avgRating = useMemo(() => {
+    if (publishedTestimonials.length === 0) return '4.9';
+    const sum = publishedTestimonials.reduce((acc, t) => acc + (t.rating || 5), 0);
+    const raw = sum / publishedTestimonials.length;
+    return raw >= 4.95 ? '4.9' : raw.toFixed(1);
+  }, [publishedTestimonials]);
+
+  if (publishedTestimonials.length === 0) return null;
 
   return (
     <section
@@ -42,13 +58,13 @@ export default function TestimonialsSection() {
             </div>
             <div className="h-4 w-px bg-[#EAE4DC]" />
             <p className="text-[13px] text-[#66635E]">
-              <span className="font-semibold text-[#262626]">4.9</span> calificación promedio
+              <span className="font-semibold text-[#262626]">{avgRating}</span> calificación promedio
             </p>
           </div>
         </motion.div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 md:grid-cols-3 lg:gap-6">
-          {TESTIMONIALS.map((item, idx) => (
+          {publishedTestimonials.map((item, idx) => (
             <motion.article
               key={item.id}
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
@@ -75,7 +91,17 @@ export default function TestimonialsSection() {
               </div>
 
               <div className="mt-7 border-t border-[#E8E5DF]/80 pt-4">
-                <p className="text-[14px] font-semibold text-[#262626]">{item.clientName}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-semibold text-[#262626]">{item.clientName}</p>
+                  <div className="flex items-center gap-0.5 text-[#F3B09D]">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        className={`h-3 w-3 ${n <= item.rating ? 'fill-[#F3B09D]' : 'text-[#EAE4DC]'}`}
+                      />
+                    ))}
+                  </div>
+                </div>
                 <div className="mt-0.5 flex items-center justify-between text-[12px] text-[#5F5C57]">
                   <span>{item.serviceLabel}</span>
                   <span className="font-medium text-[#7B9568]">{item.visitNote}</span>

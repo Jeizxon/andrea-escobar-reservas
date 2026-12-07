@@ -4,11 +4,14 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { AndreaAnimatedLogo } from "@/components/AndreaAnimatedLogo";
 import { HeroGeometric } from "@/components/ui/hero-geometric";
+import { useSalonStore } from "@/context/SalonStoreContext";
 
 const EASE_EDITORIAL = [0.23, 1, 0.32, 1] as const;
 
 export function HeroPortada() {
   const prefersReducedMotion = useReducedMotion();
+  const { state } = useSalonStore();
+  const hero = state.sections.hero;
 
   const fadeUp = (delay: number) => ({
     initial: prefersReducedMotion
@@ -49,7 +52,7 @@ export function HeroPortada() {
               className="h-px w-6 bg-[#5E323D]/35 sm:w-9"
             />
             <span className="font-sans text-[10px] font-light uppercase tracking-[0.32em] text-[#4E2631] sm:text-[11px]">
-              Arte y Cuidado
+              {hero.eyebrow}
             </span>
             <span
               aria-hidden="true"
@@ -86,9 +89,9 @@ export function HeroPortada() {
               {...fadeUp(0.16)}
               className="text-balance font-serif text-[clamp(2.15rem,8.4vw,2.9rem)] font-normal italic leading-[1.06] tracking-[-0.015em] text-[#2A151B] sm:text-[clamp(2.9rem,5.2vw,3.95rem)] lg:text-[clamp(3.35rem,4.4vw,4.4rem)]"
             >
-              Tu momento de{" "}
+              {hero.headlineStart}{" "}
               <span className="block text-[#6B2D3D]">
-                belleza y cuidado
+                {hero.headlineAccent}
               </span>
             </motion.h1>
 
@@ -97,8 +100,7 @@ export function HeroPortada() {
               {...fadeUp(0.22)}
               className="mt-3 max-w-[32ch] text-balance text-[0.9375rem] leading-[1.58] text-[#4A2630] sm:mt-4 sm:max-w-[44ch] sm:text-[1.0625rem]"
             >
-              Agenda tu próxima cita en segundos y disfruta una experiencia
-              pensada para realzar tu esencia.
+              {hero.subtitle}
             </motion.p>
 
             {/* Minimalist Scroll Down Indicator */}
@@ -150,7 +152,7 @@ export function HeroPortada() {
             {...fadeUp(0.34)}
             className="pb-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#562C37]/80 sm:pb-2 sm:text-[11px]"
           >
-            Reserva online · Atención personalizada
+            {hero.bottomCaption}
           </motion.p>
         </div>
       </HeroGeometric>

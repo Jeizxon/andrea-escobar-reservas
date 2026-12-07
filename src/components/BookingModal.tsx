@@ -1,14 +1,14 @@
 import { Calendar, Check, CheckCircle2, Clock, MessageCircle, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useSalonStore } from '@/context/SalonStoreContext';
 import {
-  AVAILABLE_DAYS,
-  AVAILABLE_TIMES,
-  BRAND_INFO,
-  SERVICE_AREAS,
-  type BookingContext,
-  type ServiceAreaId,
-} from '@/data/salonData';
+  buildSalonWhatsAppUrl,
+  DEFAULT_TIME_SLOTS,
+  getUpcomingBookableDays,
+  isSlotBlocked,
+} from '@/lib/salonHelpers';
+import type { BookingContext, ServiceAreaId } from '@/types/salon';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -17,17 +17,34 @@ interface BookingModalProps {
 }
 
 export default function BookingModal({ isOpen, context, onClose }: BookingModalProps) {
+  const { state, addAppointment } = useSalonStore();
+  const { settings, serviceAreas, blockedSlots } = state;
+
+  const bookableDays = useMemo(
+    () => getUpcomingBookableDays(settings.weeklySchedule, blockedSlots, 5),
+    [settings.weeklySchedule, blockedSlots],
+  );
+
   const [selectedAreas, setSelectedAreas] = useState<ServiceAreaId[]>(['unas']);
-  const [selectedDay, setSelectedDay] = useState(AVAILABLE_DAYS[0].id);
-  const [selectedTime, setSelectedTime] = useState(AVAILABLE_TIMES[1]);
+  const [selectedDay, setSelectedDay] = useState(bookableDays[0]?.id ?? '');
+  const [selectedTime, setSelectedTime] = useState<string>(DEFAULT_TIME_SLOTS[1]);
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [notes, setNotes] = useState('');
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmedCode, setConfirmedCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-    setConfirmed(false);
+    setConfirmedCode(null);
+    const firstDay = bookableDays[0]?.id ?? '';
+    setSelectedDay(firstDay);
+
+    const firstAvailableTime =
+      DEFAULT_TIME_SLOTS.find(
+        (t) => !isSlotBlocked(firstDay, t, blockedSlots, settings.weeklySchedule),
+      ) ?? DEFAULT_TIME_SLOTS[0];
+    setSelectedTime(firstAvailableTime);
+
     if (context?.mode === 'package') {
       setSelectedAreas(['unas', 'cabello']);
     } else if (context?.areaId) {
@@ -35,7 +52,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
     } else {
       setSelectedAreas(['unas']);
     }
-  }, [isOpen, context]);
+  }, [isOpen, context, bookableDays, blockedSlots, settings.weeklySchedule]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,19 +77,54 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!clientName.trim() || !clientPhone.trim()) return;
-    setConfirmed(true);
-  };
-
-  const chosenDayObj = AVAILABLE_DAYS.find((d) => d.id === selectedDay) ?? AVAILABLE_DAYS[0];
+  const chosenDayObj = bookableDays.find((d) => d.id === selectedDay) ?? bookableDays[0];
   const resolvedServiceLabel =
     context?.serviceName ||
-    selectedAreas.map((id) => SERVICE_AREAS.find((a) => a.id === id)?.label).join(' + ');
-  const whatsappConfirmUrl = `${BRAND_INFO.whatsappUrl}?text=${encodeURIComponent(
-    `Hola ${BRAND_INFO.fullName}, soy ${clientName || 'una clienta'}. Quiero confirmar mi cita de ${resolvedServiceLabel} para el ${chosenDayObj.label} ${chosenDayObj.date} ${chosenDayObj.month} a las ${selectedTime}.${notes.trim() ? ` Notas: ${notes.trim()}` : ''}`,
-  )}`;
+    selectedAreas
+      .map((id) => serviceAreas.find((a) => a.id === id)?.label)
+      .filter(Boolean)
+      .join(' + ');
+
+  const handleDaySelect = (dayISO: string) => {
+    setSelectedDay(dayISO);
+    if (isSlotBlocked(dayISO, selectedTime, blockedSlots, settings.weeklySchedule)) {
+      const nextOpen = DEFAULT_TIME_SLOTS.find(
+        (t) => !isSlotBlocked(dayISO, t, blockedSlots, settings.weeklySchedule),
+      );
+      if (nextOpen) setSelectedTime(nextOpen);
+    }
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!clientName.trim() || !clientPhone.trim() || !chosenDayObj) return;
+
+    const created = addAppointment(
+      {
+        clientName: clientName.trim(),
+        clientPhone: clientPhone.trim(),
+        areaId: selectedAreas[0] ?? 'unas',
+        serviceName: resolvedServiceLabel || 'Cita en el salón',
+        dateISO: chosenDayObj.dateISO,
+        time: selectedTime,
+        duration: context?.duration,
+        priceRange: context?.priceRange,
+        notes: notes.trim(),
+        status: 'pendiente',
+        source: 'web',
+      },
+      { silent: true },
+    );
+
+    setConfirmedCode(created.code);
+  };
+
+  const whatsappConfirmUrl = chosenDayObj
+    ? buildSalonWhatsAppUrl(
+        settings,
+        `Hola ${settings.fullName}, soy ${clientName || 'una clienta'}. Quiero confirmar mi cita (${confirmedCode ?? ''}) de ${resolvedServiceLabel} para el ${chosenDayObj.label} ${chosenDayObj.date} ${chosenDayObj.month} a las ${selectedTime}.${notes.trim() ? ` Notas: ${notes.trim()}` : ''}`,
+      )
+    : buildSalonWhatsAppUrl(settings);
 
   return (
     <AnimatePresence>
@@ -81,7 +133,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
           className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-5"
           role="dialog"
           aria-modal="true"
-          aria-label={`Reservar cita en ${BRAND_INFO.fullName}`}
+          aria-label={`Reservar cita en ${settings.fullName}`}
         >
           {/* Backdrop */}
           <motion.div
@@ -105,10 +157,10 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E8E5DF] bg-[#FAF9F6]/95 px-6 py-4 backdrop-blur-md">
               <div>
                 <p className="font-sans text-[10px] font-light tracking-[0.26em] text-[#7B9568] uppercase">
-                  {BRAND_INFO.name} · {BRAND_INFO.tagline}
+                  {settings.brandName} · {settings.brandTagline}
                 </p>
                 <h3 className="mt-0.5 font-serif text-[25px] leading-tight font-medium text-[#262626]">
-                  {confirmed
+                  {confirmedCode
                     ? 'Tu cita está reservada'
                     : context?.mode === 'package'
                       ? 'Diseña tu paquete integral'
@@ -126,7 +178,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
             </div>
 
             <div className="p-6">
-              {confirmed ? (
+              {confirmedCode && chosenDayObj ? (
                 <div className="py-4 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F2F6EE] text-[#7B9568]">
                     <CheckCircle2 className="h-7 w-7" strokeWidth={1.7} />
@@ -136,7 +188,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                     ¡Gracias, {clientName}!
                   </p>
                   <p className="mx-auto mt-2 max-w-sm text-[14px] leading-[1.65] text-[#5F5C57]">
-                    Hemos pre-confirmado tu espacio y te enviaremos los detalles y recordatorio por
+                    Hemos registrado tu solicitud y te enviaremos los detalles y recordatorio por
                     WhatsApp al <span className="font-medium text-[#262626]">{clientPhone}</span>.
                   </p>
 
@@ -146,7 +198,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                         Resumen de Reserva
                       </span>
                       <span className="rounded-full bg-[#F2F6EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#688057]">
-                        #AE-2048
+                        {confirmedCode}
                       </span>
                     </div>
                     <dl className="mt-3.5 space-y-2.5 text-[13.5px]">
@@ -178,7 +230,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7B9568] py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#688057] active:scale-[0.98]"
                     >
                       <MessageCircle className="h-4 w-4 text-[#F3B09D]" strokeWidth={2} />
-                      <span>Confirmar por WhatsApp ({BRAND_INFO.whatsappDisplay})</span>
+                      <span>Confirmar por WhatsApp ({settings.whatsappDisplay})</span>
                     </a>
                     <button
                       type="button"
@@ -232,7 +284,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                         : 'I. Área de atención'}
                     </label>
                     <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {SERVICE_AREAS.map((area) => {
+                      {serviceAreas.map((area) => {
                         const active = selectedAreas.includes(area.id);
                         return (
                           <button
@@ -259,13 +311,13 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                       II. Fecha y horario preferido
                     </label>
                     <div className="mt-2.5 grid grid-cols-5 gap-2">
-                      {AVAILABLE_DAYS.map((day) => {
+                      {bookableDays.map((day) => {
                         const active = day.id === selectedDay;
                         return (
                           <button
                             key={day.id}
                             type="button"
-                            onClick={() => setSelectedDay(day.id)}
+                            onClick={() => handleDaySelect(day.dateISO)}
                             className={`flex cursor-pointer flex-col items-center rounded-xl border py-2.5 transition-all ${
                               active
                                 ? 'border-[#7B9568] bg-[#F2F6EE] text-[#262626]'
@@ -281,17 +333,28 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                     </div>
 
                     <div className="mt-3 grid grid-cols-3 gap-2">
-                      {AVAILABLE_TIMES.map((time) => {
-                        const active = time === selectedTime;
+                      {DEFAULT_TIME_SLOTS.map((time) => {
+                        const blocked = chosenDayObj
+                          ? isSlotBlocked(
+                              chosenDayObj.dateISO,
+                              time,
+                              blockedSlots,
+                              settings.weeklySchedule,
+                            )
+                          : false;
+                        const active = time === selectedTime && !blocked;
                         return (
                           <button
                             key={time}
                             type="button"
+                            disabled={blocked}
                             onClick={() => setSelectedTime(time)}
-                            className={`cursor-pointer rounded-xl border py-2 text-[12.5px] font-semibold transition-all ${
-                              active
-                                ? 'border-[#7B9568] bg-[#7B9568] text-white'
-                                : 'border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/60 hover:text-[#262626]'
+                            className={`rounded-xl border py-2 text-[12.5px] font-semibold transition-all ${
+                              blocked
+                                ? 'cursor-not-allowed border-[#E8E5DF] bg-[#F3F1EC] text-[#A8A39C] line-through'
+                                : active
+                                  ? 'cursor-pointer border-[#7B9568] bg-[#7B9568] text-white'
+                                  : 'cursor-pointer border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/60 hover:text-[#262626]'
                             }`}
                           >
                             {time}

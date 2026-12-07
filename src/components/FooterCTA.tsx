@@ -1,6 +1,8 @@
-import { Calendar, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { BRAND_INFO, type BookingContext } from '@/data/salonData';
+import { useSalonStore } from '@/context/SalonStoreContext';
+import { buildSalonWhatsAppUrl, formatScheduleSummary } from '@/lib/salonHelpers';
+import type { BookingContext } from '@/types/salon';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -10,6 +12,12 @@ interface FooterCTAProps {
 
 export default function FooterCTA({ onBook }: FooterCTAProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { state } = useSalonStore();
+  const { footerCta } = state.sections;
+  const { settings } = state;
+
+  const whatsappHref = buildSalonWhatsAppUrl(settings);
+  const scheduleText = formatScheduleSummary(settings.weeklySchedule);
 
   return (
     <>
@@ -33,17 +41,16 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
 
           <div className="relative mx-auto max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase backdrop-blur-sm">
-              Reserva en línea 24/7
+              {footerCta.badge}
             </span>
 
             <h2 className="mt-5 font-serif text-[36px] leading-[1.12] font-normal italic sm:text-[48px]">
-              Tu próximo ritual de belleza{' '}
-              <span className="text-[#F3B09D]">empieza hoy</span>
+              {footerCta.titleStart}{' '}
+              <span className="text-[#F3B09D]">{footerCta.titleAccent}</span>
             </h2>
 
             <p className="mt-4 text-[14.5px] leading-[1.7] text-white/90 sm:text-[16px]">
-              Elige tu especialidad, fecha y hora preferida en menos de un minuto. Confirmación
-              inmediata y asesoría personalizada antes de tu llegada.
+              {footerCta.subtitle}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -52,23 +59,23 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
                 onClick={() =>
                   onBook({
                     mode: 'single',
-                    serviceName: `Cita en ${BRAND_INFO.fullName}`,
+                    serviceName: `Cita en ${settings.fullName}`,
                   })
                 }
                 className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F3B09D] px-7 py-3.5 text-[14px] font-bold text-white shadow-[0_12px_28px_-12px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98] sm:w-auto"
               >
                 <Calendar className="h-4 w-4 text-white" strokeWidth={2.1} />
-                <span>Agendar mi cita ahora</span>
+                <span>{footerCta.primaryCtaText}</span>
               </button>
 
               <a
-                href={BRAND_INFO.whatsappUrl}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/40 bg-white/12 px-6 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/22 active:scale-[0.98] sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4 text-[#F3B09D]" strokeWidth={2} />
-                <span>WhatsApp · {BRAND_INFO.whatsappDisplay}</span>
+                <span>{footerCta.secondaryCtaText}</span>
               </a>
             </div>
           </div>
@@ -85,10 +92,10 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
             <div className="md:col-span-5">
               <div className="flex flex-col">
                 <span className="font-sans text-[20px] font-light tracking-[0.28em] text-white uppercase sm:text-[22px]">
-                  {BRAND_INFO.name}
+                  {settings.brandName}
                 </span>
                 <span className="mt-1 font-sans text-[11px] font-light tracking-[0.34em] text-[#F3B09D] uppercase">
-                  {BRAND_INFO.tagline}
+                  {settings.brandTagline}
                 </span>
               </div>
               <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/85">
@@ -132,31 +139,43 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
               <ul className="mt-3.5 space-y-3 text-[13.5px] text-white/85">
                 <li>
                   <a
-                    href={BRAND_INFO.whatsappUrl}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F3B09D]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
-                    <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>
+                    <span>WhatsApp: {settings.whatsappDisplay}</span>
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
-                  <span>Lun a Sáb · 9:00 AM – 7:30 PM (Atención con cita previa)</span>
+                  <span>{scheduleText}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
-                  <span>Zona Boutique · Estacionamiento privado para clientas</span>
+                  {settings.mapsUrl ? (
+                    <a
+                      href={settings.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-[#F3B09D]"
+                    >
+                      <span>{settings.address}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 opacity-75" />
+                    </a>
+                  ) : (
+                    <span>{settings.address}</span>
+                  )}
                 </li>
               </ul>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <a
-                  href={BRAND_INFO.instagramUrl}
+                  href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Instagram ${BRAND_INFO.instagramHandle}`}
+                  aria-label={`Instagram ${settings.instagramHandle}`}
                   className="inline-flex h-9 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 text-[12px] font-medium text-white transition-colors hover:border-[#F3B09D] hover:bg-white/20"
                 >
                   <svg
@@ -173,8 +192,20 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                   </svg>
-                  <span>{BRAND_INFO.instagramHandle}</span>
+                  <span>{settings.instagramHandle}</span>
                 </a>
+
+                {settings.otherSocialUrl && settings.otherSocialLabel && (
+                  <a
+                    href={settings.otherSocialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3.5 text-[12px] font-medium text-white transition-colors hover:border-[#F3B09D] hover:bg-white/20"
+                  >
+                    <span>{settings.otherSocialLabel}</span>
+                    <ExternalLink className="h-3 w-3 text-[#F3B09D]" />
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -191,7 +222,7 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
 
           <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-6 text-[12px] text-white/80 sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {BRAND_INFO.fullName}. Todos los derechos reservados.
+              © {new Date().getFullYear()} {settings.fullName}. Todos los derechos reservados.
             </p>
             <p>Belleza integral con intención y cuidado.</p>
           </div>

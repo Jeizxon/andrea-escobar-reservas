@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import AdminApp from '@/components/admin/AdminApp';
 import BookingModal from '@/components/BookingModal';
 import FooterCTA from '@/components/FooterCTA';
 import { HeroPortada } from '@/components/HeroPortada';
@@ -8,11 +9,27 @@ import SalonExperienceBento from '@/components/SalonExperienceBento';
 import ServiceCatalog from '@/components/ServiceCatalog';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import TrustMarquee from '@/components/TrustMarquee';
-import type { BookingContext } from '@/data/salonData';
+import { useSalonStore } from '@/context/SalonStoreContext';
+import { usePathname } from '@/hooks/usePathname';
+import type { BookingContext } from '@/types/salon';
 
 export function App() {
+  const { pathname, navigate } = usePathname();
+  const { state } = useSalonStore();
   const [bookingContext, setBookingContext] = useState<BookingContext | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
+
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+
+  useEffect(() => {
+    document.title = isAdminRoute
+      ? `Panel Admin · ${state.settings.fullName}`
+      : state.settings.fullName;
+  }, [isAdminRoute, state.settings.fullName]);
+
+  if (isAdminRoute) {
+    return <AdminApp pathname={pathname} navigate={navigate} />;
+  }
 
   const handleOpenBooking = (context?: BookingContext) => {
     setBookingContext(context ?? { mode: 'single' });

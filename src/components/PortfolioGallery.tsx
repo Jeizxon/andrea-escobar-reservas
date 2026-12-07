@@ -1,12 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
-import {
-  PORTFOLIO_ITEMS,
-  type BookingContext,
-  type PortfolioItem,
-  type ServiceAreaId,
-} from '@/data/salonData';
+import { useMemo, useState } from 'react';
+import { useSalonStore } from '@/context/SalonStoreContext';
+import type { BookingContext, PortfolioItem, ServiceAreaId } from '@/types/salon';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -25,28 +21,29 @@ interface PortfolioGalleryProps {
 }
 
 export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps) {
+  const { state } = useSalonStore();
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('todos');
   const prefersReducedMotion = useReducedMotion();
 
-  const filteredItems =
-    activeFilter === 'todos'
-      ? PORTFOLIO_ITEMS
-      : PORTFOLIO_ITEMS.filter((item) => item.areaId === activeFilter);
+  const visibleItems = useMemo(
+    () => state.portfolio.filter((item) => item.active),
+    [state.portfolio],
+  );
 
-  // Interleave portrait and square items when viewing "Todos" to create an authentic editorial masonry rhythm
-  const orderedItems: PortfolioItem[] =
-    activeFilter === 'todos'
-      ? [
-          PORTFOLIO_ITEMS[0], // portrait nails
-          PORTFOLIO_ITEMS[5], // square hair updo
-          PORTFOLIO_ITEMS[1], // portrait balayage
-          PORTFOLIO_ITEMS[4], // square micro french
-          PORTFOLIO_ITEMS[2], // portrait brows
-          PORTFOLIO_ITEMS[7], // square editorial lashes
-          PORTFOLIO_ITEMS[3], // portrait bridal makeup
-          PORTFOLIO_ITEMS[6], // square waxing spa
-        ]
-      : filteredItems;
+  const orderedItems: PortfolioItem[] = useMemo(() => {
+    if (activeFilter !== 'todos') {
+      return visibleItems.filter((item) => item.areaId === activeFilter);
+    }
+    const portraits = visibleItems.filter((i) => i.aspect === 'portrait');
+    const squares = visibleItems.filter((i) => i.aspect === 'square');
+    const interleaved: PortfolioItem[] = [];
+    const maxLen = Math.max(portraits.length, squares.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (portraits[i]) interleaved.push(portraits[i]);
+      if (squares[i]) interleaved.push(squares[i]);
+    }
+    return interleaved;
+  }, [activeFilter, visibleItems]);
 
   const handleBookLook = (item: PortfolioItem) => {
     onSelectLook({
@@ -162,7 +159,7 @@ export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps
                 </span>
               </div>
 
-              {/* Hover Overlay (always visible softly on mobile touch devices, hover-revealed on desktop) */}
+              {/* Hover Overlay */}
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#1F1E1C]/80 via-[#1F1E1C]/25 to-transparent p-5 opacity-100 transition-all duration-300 lg:bg-[#262626]/45 lg:opacity-0 lg:backdrop-blur-[2px] lg:group-hover:opacity-100">
                 <div className="translate-y-0 transition-transform duration-300 lg:translate-y-2 lg:group-hover:translate-y-0">
                   <span className="inline-block rounded-full bg-[#7B9568]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase">

@@ -1,12 +1,14 @@
-import { MARQUEE_ITEMS } from '@/data/salonData';
+import { useSalonStore } from '@/context/SalonStoreContext';
 
 export default function TrustMarquee() {
-  const repeatedItems = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const { state } = useSalonStore();
+  const baseItems = state.sections.marquee.length > 0 ? state.sections.marquee : ['Reserva en Línea 24/7'];
+  const repeatedItems = [...baseItems, ...baseItems, ...baseItems];
 
   return (
     <section
       id="inicio-continuacion"
-      aria-label="Diferenciales de Andrea Escobar — Arte y Cuidado"
+      aria-label={`Diferenciales de ${state.settings.fullName}`}
       className="relative overflow-hidden border-y border-[#688057] bg-[#7B9568] py-4 sm:py-5"
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#7B9568] to-transparent sm:w-24" />

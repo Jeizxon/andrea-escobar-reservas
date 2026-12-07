@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Signature } from "@/components/ui/signature";
+import { useSalonStore } from "@/context/SalonStoreContext";
+import { extractYouTubeVideoId } from "@/lib/salonHelpers";
 
 /**
  * Configuración del video de fondo.
@@ -55,11 +57,27 @@ export interface HeroVideoBannerProps {
 }
 
 export function HeroVideoBanner({
-  videoSource = DEFAULT_BACKGROUND_VIDEO,
+  videoSource,
 }: HeroVideoBannerProps) {
+  const { state } = useSalonStore();
+  const hero = state.sections.hero;
   const sectionRef = useRef<HTMLElement>(null);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  const resolvedVideoSource: HeroVideoSource = (() => {
+    if (videoSource) return videoSource;
+    const ytId = extractYouTubeVideoId(hero.videoUrl);
+    if (ytId) return { type: "youtube", videoId: ytId };
+    if (hero.videoUrl.trim()) {
+      return {
+        type: "native",
+        src: hero.videoUrl.trim(),
+        poster: hero.videoPoster || undefined,
+      };
+    }
+    return DEFAULT_BACKGROUND_VIDEO;
+  })();
 
   // Activa el video solo cuando la sección entra en pantalla al hacer scroll,
   // evitando que el iframe cross-origin interfiera sobre la portada inicial.
@@ -96,9 +114,9 @@ export function HeroVideoBanner({
         className="video-cover-container pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden select-none"
       >
         {isSectionVisible ? (
-          videoSource.type === "youtube" ? (
+          resolvedVideoSource.type === "youtube" ? (
             <iframe
-              src={buildYouTubeBackgroundUrl(videoSource.videoId)}
+              src={buildYouTubeBackgroundUrl(resolvedVideoSource.videoId)}
               title="Video ambiental Andrea Escobar Salon"
               allow="autoplay; encrypted-media; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -107,8 +125,8 @@ export function HeroVideoBanner({
             />
           ) : (
             <video
-              src={videoSource.src}
-              poster={videoSource.poster}
+              src={resolvedVideoSource.src}
+              poster={resolvedVideoSource.poster}
               autoPlay
               muted
               loop
@@ -136,16 +154,16 @@ export function HeroVideoBanner({
         }}
       >
         {/* Texto semántico accesible para lectores de pantalla y SEO */}
-        <h2 className="sr-only">Bienvenido a Andrea Escobar Salon</h2>
-        <p className="sr-only">
-          La belleza de lo simple en un diseño bien elaborado
-        </p>
+        <h2 className="sr-only">
+          {hero.videoLine1} {hero.videoLine2}
+        </h2>
+        <p className="sr-only">{hero.videoLine3}</p>
 
         <div className="flex w-full flex-col items-center justify-center drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
           {/* Línea 1: "Bienvenido a" (tamaño mediano/pequeño) */}
           <div className="flex w-full justify-center">
             <Signature
-              text="Bienvenido a"
+              text={hero.videoLine1}
               fontUrl="/CormorantGaramond-Italic.ttf"
               color="#F3B09D"
               fontSize={44}
@@ -160,7 +178,7 @@ export function HeroVideoBanner({
           {/* Línea 2: "Andrea Escobar Salon" (tamaño grande, protagonista) */}
           <div className="mt-2.5 flex w-full justify-center sm:mt-3.5">
             <Signature
-              text="Andrea Escobar Salon"
+              text={hero.videoLine2}
               fontUrl="/CormorantGaramond-Italic.ttf"
               color="#F3B09D"
               fontSize={82}
@@ -175,7 +193,7 @@ export function HeroVideoBanner({
           {/* Línea 3: Subtítulo delicado — 1 línea fluida en escritorio, 2 líneas proporcionadas en móvil */}
           <div className="mt-5 hidden w-full justify-center opacity-95 sm:mt-6 sm:flex">
             <Signature
-              text="La belleza de lo simple en un diseño bien elaborado"
+              text={hero.videoLine3}
               fontUrl="/CormorantGaramond-Italic.ttf"
               color="#F3B09D"
               fontSize={32}
