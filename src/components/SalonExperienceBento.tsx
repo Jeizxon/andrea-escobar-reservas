@@ -1,4 +1,4 @@
-import { ArrowRight, FlaskConical, ShieldCheck, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Sparkles, Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { BookingContext } from '@/data/salonData';
 
@@ -10,17 +10,17 @@ interface SalonExperienceBentoProps {
 
 const DIAGNOSIS_STEPS = [
   {
-    step: '01',
+    step: 'I',
     title: 'Análisis previo',
     desc: 'Evaluamos fibra capilar, tipo de piel y salud de tus uñas.',
   },
   {
-    step: '02',
+    step: 'II',
     title: 'Diseño a medida',
     desc: 'Definimos tonos, formas y técnicas acordes a tus facciones.',
   },
   {
-    step: '03',
+    step: 'III',
     title: 'Cuidado en casa',
     desc: 'Te llevas una guía clara para prolongar cada resultado.',
   },
@@ -70,12 +70,12 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
           </p>
         </motion.div>
 
-        {/* Asymmetric 4-Block Modern Bento Grid */}
+        {/* 2-Column Editorial Layout: Boutique Interior Photo + Diagnóstico Personalizado */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 lg:grid-cols-12 lg:gap-6">
-          {/* Block 1 (Large): Boutique Interior Editorial Photo + Floating Glassmorphism Badge */}
+          {/* Block 1: Boutique Interior Editorial Photo + Floating Glassmorphism Badge */}
           <motion.div
             {...cardReveal(0.05)}
-            className="group relative min-h-[380px] overflow-hidden rounded-[24px] border border-[#EAE4DC] bg-[#ECE6DC] sm:min-h-[440px] lg:col-span-7"
+            className="group relative min-h-[380px] overflow-hidden rounded-[24px] border border-[#EAE4DC] bg-[#ECE6DC] sm:min-h-[420px] lg:col-span-6 lg:min-h-0"
           >
             <img
               src="/images/salon-interior.png"
@@ -122,117 +122,48 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
             </div>
           </motion.div>
 
-          {/* Block 2 (Compact): Marcas Dermatológicas y Profesionales */}
+          {/* Block 2: Diagnóstico Personalizado Antes de Cada Servicio */}
           <motion.div
             {...cardReveal(0.12)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#E8E5DF] bg-[#FAF9F6] p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
+            className="flex flex-col justify-between gap-6 rounded-[24px] border border-[#DCE5D5] bg-[#F2F6EE]/85 p-6 sm:p-8 lg:col-span-6"
           >
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDF2EE] text-[#B56854]">
-                  <FlaskConical className="h-5 w-5" strokeWidth={1.7} />
-                </div>
-                <span className="rounded-full border border-[#E8E5DF] bg-white px-3 py-1 text-[11px] font-medium text-[#5F5C57]">
-                  Curaduría Profesional
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#7B9568]/30 bg-white/85 px-3 py-1">
+                <Sparkles className="h-3.5 w-3.5 text-[#7B9568]" strokeWidth={1.8} />
+                <span className="text-[11px] font-semibold tracking-[0.14em] text-[#688057] uppercase">
+                  Diagnóstico Incluido
                 </span>
               </div>
-
-              <h3 className="mt-6 font-serif text-[28px] leading-[1.16] font-medium text-[#262626] sm:text-[31px]">
-                Marcas dermatológicas y profesionales
+              <h3 className="mt-4 font-serif text-[28px] leading-[1.15] font-normal italic text-[#262626] sm:text-[34px]">
+                Diagnóstico personalizado antes de cada servicio
               </h3>
-
-              <p className="mt-3 text-[14px] leading-[1.7] text-[#5F5C57]">
-                Trabajamos exclusivamente con líneas internacionales de respaldo dermatológico:
-                bases hipoalergénicas HEMA-free, coloración protectora de enlaces y ceras botánicas
-                de baja temperatura.
+              <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5C5954]">
+                Escuchamos tus expectativas y analizamos tu cabello, piel o uñas antes de aplicar
+                cualquier producto para garantizar resultados fieles a tu estilo.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-[#E8E5DF] pt-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="font-serif text-[32px] leading-none font-medium text-[#7B9568]">
-                    100%
-                  </p>
-                  <p className="mt-1.5 text-[12px] leading-snug text-[#5F5C57]">
-                    Fórmulas originales y certificadas
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-[32px] leading-none font-medium text-[#262626]">
-                    0%
-                  </p>
-                  <p className="mt-1.5 text-[12px] leading-snug text-[#5F5C57]">
-                    Formol o químicos agresivos
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Block 3 (Compact): Protocolos de Bioseguridad e Higiene */}
-          <motion.div
-            {...cardReveal(0.16)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#E8E5DF] bg-[#FAF9F6] p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F6EE] text-[#7B9568]">
-                  <ShieldCheck className="h-5 w-5" strokeWidth={1.7} />
-                </div>
-                <span className="rounded-full bg-[#F2F6EE] px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[#688057]">
-                  Grado Clínico
-                </span>
-              </div>
-
-              <h3 className="mt-6 font-serif text-[27px] leading-[1.16] font-medium text-[#262626] sm:text-[30px]">
-                Protocolos de bioseguridad e higiene
-              </h3>
-
-              <p className="mt-3 text-[14px] leading-[1.7] text-[#5F5C57]">
-                Tu tranquilidad es innegociable. Cada herramienta metálica pasa por esterilización
-                en autoclave hospitalario y se abre en empaque sellado frente a ti.
-              </p>
-            </div>
-
-            <div className="mt-7 flex flex-wrap gap-2">
-              {[
-                'Autoclave hospitalario',
-                'Kits sellados individuales',
-                'Brochas sanitizadas',
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-[#E8E5DF] bg-white px-3 py-1.5 text-[12px] font-medium text-[#5F5C57]"
+            <div className="space-y-3">
+              {DIAGNOSIS_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="flex items-start gap-3.5 rounded-[18px] border border-white/90 bg-white/90 p-4 shadow-[0_6px_20px_-16px_rgba(38,38,38,0.14)] backdrop-blur-sm"
                 >
-                  {tag}
-                </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F3B09D]/45 bg-[#FDF2EE] font-serif text-[17px] font-semibold text-[#B56854]">
+                    {item.step}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold text-[#262626]">{item.title}</p>
+                    <p className="mt-0.5 text-[12.5px] leading-[1.55] text-[#5F5C57]">{item.desc}</p>
+                  </div>
+                </div>
               ))}
             </div>
-          </motion.div>
 
-          {/* Block 4 (Compact Wide): Diagnóstico Personalizado Antes de Cada Servicio */}
-          <motion.div
-            {...cardReveal(0.22)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#DCE5D5] bg-[#F2F6EE]/85 p-7 sm:p-8 lg:col-span-7"
-          >
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-              <div className="max-w-lg">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#7B9568]/30 bg-white/85 px-3 py-1">
-                  <Sparkles className="h-3.5 w-3.5 text-[#7B9568]" strokeWidth={1.8} />
-                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#688057] uppercase">
-                    Diagnóstico Incluido
-                  </span>
-                </div>
-                <h3 className="mt-4 font-serif text-[28px] leading-[1.15] font-medium text-[#262626] sm:text-[32px]">
-                  Diagnóstico personalizado antes de cada servicio
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5C5954]">
-                  Escuchamos tus expectativas y analizamos tu cabello, piel o uñas antes de aplicar
-                  cualquier producto para garantizar resultados fieles a tu estilo.
-                </p>
-              </div>
-
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#7B9568]/15 pt-5">
+              <span className="text-[12.5px] font-medium text-[#5F5C57]">
+                Incluido sin costo adicional en tu cita
+              </span>
               <button
                 type="button"
                 onClick={() =>
@@ -243,26 +174,11 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                     priceRange: 'Diagnóstico incluido',
                   })
                 }
-                className="inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#F3B09D] px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-12px_rgba(243,176,157,0.9)] transition-all hover:bg-[#E29782] active:scale-[0.98]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F3B09D] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_22px_-12px_rgba(243,176,157,0.9)] transition-all hover:bg-[#E29782] active:scale-[0.98] sm:w-auto"
               >
                 <span>Agendar evaluación</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.1} />
               </button>
-            </div>
-
-            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {DIAGNOSIS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-[18px] border border-white/85 bg-white/90 p-4 backdrop-blur-sm"
-                >
-                  <span className="font-serif text-[20px] font-medium text-[#F3B09D]">
-                    {item.step}
-                  </span>
-                  <p className="mt-1 text-[13.5px] font-semibold text-[#262626]">{item.title}</p>
-                  <p className="mt-1 text-[12.5px] leading-[1.55] text-[#66635E]">{item.desc}</p>
-                </div>
-              ))}
             </div>
           </motion.div>
         </div>

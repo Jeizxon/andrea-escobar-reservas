@@ -228,8 +228,8 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                   <div>
                     <label className="block text-[12px] font-semibold tracking-[0.1em] text-[#262626] uppercase">
                       {context?.mode === 'package'
-                        ? '1. Selecciona las áreas a combinar'
-                        : '1. Área de atención'}
+                        ? 'I. Selecciona las áreas a combinar'
+                        : 'I. Área de atención'}
                     </label>
                     <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {SERVICE_AREAS.map((area) => {
@@ -256,7 +256,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                   {/* Day & Time Selection */}
                   <div>
                     <label className="block text-[12px] font-semibold tracking-[0.1em] text-[#262626] uppercase">
-                      2. Fecha y horario preferido
+                      II. Fecha y horario preferido
                     </label>
                     <div className="mt-2.5 grid grid-cols-5 gap-2">
                       {AVAILABLE_DAYS.map((day) => {
@@ -304,7 +304,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                   {/* Client Info */}
                   <div className="space-y-3">
                     <label className="block text-[12px] font-semibold tracking-[0.1em] text-[#262626] uppercase">
-                      3. Tus datos de confirmación
+                      III. Tus datos de confirmación
                     </label>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input

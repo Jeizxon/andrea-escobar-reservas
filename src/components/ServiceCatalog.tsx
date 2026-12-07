@@ -1,6 +1,6 @@
 import { ArrowUpRight, Clock, Layers, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   PACKAGE_HIGHLIGHTS,
   SERVICE_AREAS,
@@ -11,6 +11,9 @@ import {
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
+const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const;
+const toRoman = (index: number) => ROMAN_NUMERALS[index] ?? String(index + 1);
+
 interface ServiceCatalogProps {
   onBook: (context: BookingContext) => void;
 }
@@ -18,9 +21,27 @@ interface ServiceCatalogProps {
 export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
   const [activeAreaId, setActiveAreaId] = useState<ServiceAreaId>('unas');
   const prefersReducedMotion = useReducedMotion();
+  const servicesTopRef = useRef<HTMLDivElement>(null);
 
   const activeArea =
     SERVICE_AREAS.find((area) => area.id === activeAreaId) ?? SERVICE_AREAS[0];
+
+  const handleSelectArea = (areaId: ServiceAreaId) => {
+    setActiveAreaId(areaId);
+
+    const anchor = servicesTopRef.current;
+    if (!anchor) return;
+
+    const rect = anchor.getBoundingClientRect();
+    if (rect.top < 88) {
+      requestAnimationFrame(() => {
+        anchor.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    }
+  };
 
   const handleServiceBook = (service: ServiceItem) => {
     onBook({
@@ -63,52 +84,55 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
         </p>
       </motion.div>
 
-      {/* Interactive Animated Tabs Bar */}
-      <div className="mt-10 flex justify-center sm:mt-12">
-        <div
-          role="tablist"
-          aria-label="Áreas de servicios"
-          className="no-scrollbar flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-[#EAE4DC] bg-white p-1.5 shadow-[0_8px_30px_-16px_rgba(38,38,38,0.08)] sm:gap-1"
-        >
-          {SERVICE_AREAS.map((area) => {
-            const isActive = area.id === activeAreaId;
-            return (
-              <button
-                key={area.id}
-                role="tab"
-                type="button"
-                aria-selected={isActive}
-                onClick={() => setActiveAreaId(area.id)}
-                className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2.5 text-[12.5px] font-semibold tracking-[0.01em] transition-colors duration-200 sm:px-7 sm:py-3 sm:text-[14px] ${
-                  isActive ? 'text-white' : 'text-[#5F5C57] hover:text-[#262626]'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeServiceTabIndicator"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#7B9568] shadow-[0_6px_18px_-8px_rgba(123,149,104,0.85)]"
-                  />
-                )}
-                <span className="relative z-10">{area.label}</span>
-              </button>
-            );
-          })}
+      {/* Contenedor acotado para que la barra sticky flote solo mientras se recorren los servicios */}
+      <div className="relative mt-10 sm:mt-12">
+        {/* Interactive Animated Sticky Tabs Bar */}
+        <div className="pointer-events-none sticky top-3 z-40 flex justify-center sm:top-4">
+          <div
+            role="tablist"
+            aria-label="Áreas de servicios"
+            className="no-scrollbar pointer-events-auto flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-[#E8E5DF]/90 bg-white/90 p-1.5 shadow-md shadow-[#262626]/[0.08] backdrop-blur-md sm:gap-1"
+          >
+            {SERVICE_AREAS.map((area) => {
+              const isActive = area.id === activeAreaId;
+              return (
+                <button
+                  key={area.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectArea(area.id)}
+                  className={`relative shrink-0 cursor-pointer rounded-full px-3 py-2 text-[12px] font-semibold tracking-[0.01em] transition-colors duration-200 sm:px-7 sm:py-3 sm:text-[14px] ${
+                    isActive ? 'text-white' : 'text-[#5F5C57] hover:text-[#262626]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeServiceTabIndicator"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#7B9568] shadow-[0_6px_18px_-8px_rgba(123,149,104,0.85)]"
+                    />
+                  )}
+                  <span className="relative z-10">{area.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Selected Area Intro Bar */}
-      <div className="mt-10 flex flex-col justify-between gap-2 border-b border-[#EAE4DC] pb-5 sm:mt-12 sm:flex-row sm:items-end">
-        <div>
-          <p className="font-serif text-[26px] font-medium text-[#262626] sm:text-[30px]">
+        {/* Selected Area Intro Bar */}
+        <div
+          ref={servicesTopRef}
+          className="mt-10 flex scroll-mt-20 items-center justify-between gap-4 border-b border-[#E8E5DF] pb-4 sm:mt-12 sm:scroll-mt-24 sm:pb-5"
+        >
+          <p className="font-serif text-[30px] leading-none font-normal italic text-[#262626] sm:text-[36px]">
             {activeArea.label}
           </p>
-          <p className="mt-1 text-[14px] text-[#66635E]">{activeArea.tagline}</p>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#7B9568]/25 bg-[#F2F6EE] px-4 py-1.5 text-[12px] font-semibold tracking-[0.04em] text-[#7B9568] shadow-[0_6px_18px_-12px_rgba(123,149,104,0.55)] sm:px-4.5 sm:py-2 sm:text-[13px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F3B09D]" aria-hidden="true" />
+            <span>{activeArea.countLabel}</span>
+          </span>
         </div>
-        <span className="inline-flex w-fit items-center rounded-full border border-[#EAE4DC] bg-white px-3.5 py-1 text-[12px] font-medium text-[#66635E]">
-          {activeArea.countLabel}
-        </span>
-      </div>
 
       {/* Specialty Groups & Service Cards */}
       <AnimatePresence mode="wait">
@@ -118,26 +142,37 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
           transition={{ duration: prefersReducedMotion ? 0.15 : 0.28, ease: 'easeOut' }}
-          className="mt-8 space-y-10 sm:mt-10 sm:space-y-12"
+          className="mt-8 space-y-8 sm:mt-10 sm:space-y-10"
         >
-          {activeArea.groups.map((group) => (
-            <div key={group.title}>
-              <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="font-serif text-[22px] font-medium text-[#262626] sm:text-[24px]">
-                  {group.title}
-                </h3>
-                <p className="text-[13px] text-[#66635E]">{group.subtitle}</p>
+          {activeArea.groups.map((group, groupIndex) => (
+            <div
+              key={group.title}
+              className="rounded-[24px] border border-[#7B9568]/30 bg-white/65 p-5 shadow-[0_12px_32px_-26px_rgba(123,149,104,0.22)] sm:p-7"
+            >
+              <div className="mb-5 flex flex-col gap-1.5 border-b border-[#7B9568]/15 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[#7B9568] px-2.5 font-serif text-[13px] font-semibold text-white">
+                    {toRoman(groupIndex)}.
+                  </span>
+                  <h3 className="font-serif text-[23px] font-medium text-[#262626] sm:text-[26px]">
+                    {group.title}
+                  </h3>
+                </div>
+                <p className="text-[13px] text-[#5F5C57] sm:pl-4">{group.subtitle}</p>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {group.services.map((service) => (
+                {group.services.map((service, serviceIndex) => (
                   <article
                     key={service.id}
-                    className="group flex flex-col justify-between rounded-[20px] border border-[#E8E5DF] bg-white p-6 shadow-[0_10px_30px_-22px_rgba(38,38,38,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F3B09D]/85 hover:shadow-[0_18px_40px_-24px_rgba(123,149,104,0.18)]"
+                    className="group flex flex-col justify-between rounded-[20px] border border-[#F3B09D]/55 bg-white p-6 shadow-[0_10px_30px_-22px_rgba(38,38,38,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7B9568]/65 hover:shadow-[0_18px_40px_-24px_rgba(123,149,104,0.2)]"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <h4 className="font-serif text-[22px] leading-[1.2] font-medium text-[#262626] transition-colors group-hover:text-[#7B9568]">
+                          <span className="mr-1.5 font-serif text-[15px] font-semibold text-[#7B9568]">
+                            {toRoman(serviceIndex)}.
+                          </span>
                           {service.name}
                         </h4>
                         {service.badge && (
@@ -179,6 +214,7 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
           ))}
         </motion.div>
       </AnimatePresence>
+      </div>
 
       {/* Featured Card: Paquetes y Asesoría Personalizada */}
       <motion.div
