@@ -147,7 +147,7 @@ export function HeroVideoBanner({
             <Signature
               text="Bienvenido a"
               fontUrl="/CormorantGaramond-Italic.ttf"
-              color="#f3b1a0"
+              color="#F3B09D"
               fontSize={44}
               duration={0.65}
               delay={0.15}
@@ -162,7 +162,7 @@ export function HeroVideoBanner({
             <Signature
               text="Andrea Escobar Salon"
               fontUrl="/CormorantGaramond-Italic.ttf"
-              color="#f3b1a0"
+              color="#F3B09D"
               fontSize={82}
               duration={0.75}
               delay={0.95}
@@ -177,7 +177,7 @@ export function HeroVideoBanner({
             <Signature
               text="La belleza de lo simple en un diseño bien elaborado"
               fontUrl="/CormorantGaramond-Italic.ttf"
-              color="#f3b1a0"
+              color="#F3B09D"
               fontSize={32}
               duration={0.55}
               delay={2.35}
@@ -191,7 +191,7 @@ export function HeroVideoBanner({
             <Signature
               text="La belleza de lo simple"
               fontUrl="/CormorantGaramond-Italic.ttf"
-              color="#f3b1a0"
+              color="#F3B09D"
               fontSize={30}
               duration={0.55}
               delay={2.35}
@@ -202,7 +202,7 @@ export function HeroVideoBanner({
             <Signature
               text="en un diseño bien elaborado"
               fontUrl="/CormorantGaramond-Italic.ttf"
-              color="#f3b1a0"
+              color="#F3B09D"
               fontSize={30}
               duration={0.55}
               delay={3.1}

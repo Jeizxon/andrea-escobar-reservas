@@ -43,7 +43,7 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
   return (
     <section
       id="experiencia"
-      className="border-y border-[#EAE4DC]/80 bg-[#F5F1EB]/55 py-16 sm:py-24 lg:py-28"
+      className="border-y border-[#E8E5DF]/80 bg-[#FFFFFF] py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
@@ -52,21 +52,21 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div className="max-w-xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B1A0]/50 bg-[#FFF1EC] px-3.5 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F3B1A0]" />
-              <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B4695C] uppercase">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B09D]/55 bg-[#FDF2EE] px-3.5 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F3B09D]" />
+              <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B56854] uppercase">
                 La Experiencia del Salón
               </span>
             </div>
-            <h2 className="font-serif text-[36px] leading-[1.12] font-medium tracking-[-0.01em] text-[#262626] sm:text-[46px] lg:text-[52px]">
+            <h2 className="font-serif text-[36px] leading-[1.12] font-normal italic tracking-[-0.01em] text-[#262626] sm:text-[46px] lg:text-[52px]">
               Un refugio boutique donde el{' '}
-              <span className="italic font-normal text-[#C97F72]">ritual importa</span>
+              <span className="text-[#7B9568]">ritual importa</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-[14.5px] leading-[1.7] text-[#66635E] sm:text-[15.5px]">
-            Cada rincón de Andrea Escobar Salón fue concebido para ofrecer calma, precisión clínica
-            y atención sin prisas desde el primer minuto.
+          <p className="max-w-md text-[14.5px] leading-[1.7] text-[#5F5C57] sm:text-[15.5px]">
+            Cada rincón de Andrea Escobar — Arte y Cuidado fue concebido para ofrecer calma,
+            precisión clínica y atención sin prisas desde el primer minuto.
           </p>
         </motion.div>
 
@@ -86,15 +86,15 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#262626]/45 via-[#262626]/10 to-transparent" />
 
             {/* Top-left floating subtle glass tag */}
-            <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/75 px-3.5 py-1.5 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F3B1A0]" />
+            <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/80 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7B9568]" />
               <span className="text-[11px] font-medium tracking-[0.14em] text-[#262626] uppercase">
                 Ambiente Boutique Privado
               </span>
             </div>
 
             {/* Bottom Floating Glassmorphism Card */}
-            <div className="absolute right-4 bottom-4 left-4 rounded-[20px] border border-white/55 bg-white/80 p-5 shadow-[0_12px_35px_-12px_rgba(38,38,38,0.18)] backdrop-blur-md sm:right-6 sm:bottom-6 sm:left-6 sm:p-6">
+            <div className="absolute right-4 bottom-4 left-4 rounded-[20px] border border-white/55 bg-white/85 p-5 shadow-[0_12px_35px_-12px_rgba(38,38,38,0.18)] backdrop-blur-md sm:right-6 sm:bottom-6 sm:left-6 sm:p-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="max-w-md">
                   <p className="font-serif text-[23px] leading-[1.15] font-medium text-[#262626] sm:text-[26px]">
@@ -106,16 +106,16 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-[#EAE4DC]/80 bg-[#FAF8F5]/90 px-3.5 py-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF1EC]">
+                <div className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-[#E8E5DF]/80 bg-[#FAF9F6]/90 px-3.5 py-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FDF2EE]">
                     <Star
-                      className="h-4 w-4 fill-[#F3B1A0] text-[#F3B1A0]"
+                      className="h-4 w-4 fill-[#F3B09D] text-[#F3B09D]"
                       strokeWidth={1.6}
                     />
                   </div>
                   <div>
                     <p className="text-[14px] leading-none font-semibold text-[#262626]">4.9 / 5</p>
-                    <p className="mt-1 text-[11px] leading-none text-[#66635E]">+420 reseñas</p>
+                    <p className="mt-1 text-[11px] leading-none text-[#5F5C57]">+420 reseñas</p>
                   </div>
                 </div>
               </div>
@@ -125,14 +125,14 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
           {/* Block 2 (Compact): Marcas Dermatológicas y Profesionales */}
           <motion.div
             {...cardReveal(0.12)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#EAE4DC] bg-white p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
+            className="flex flex-col justify-between rounded-[24px] border border-[#E8E5DF] bg-[#FAF9F6] p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
           >
             <div>
               <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1EC] text-[#C97F72]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDF2EE] text-[#B56854]">
                   <FlaskConical className="h-5 w-5" strokeWidth={1.7} />
                 </div>
-                <span className="rounded-full border border-[#EAE4DC] bg-[#FAF8F5] px-3 py-1 text-[11px] font-medium text-[#66635E]">
+                <span className="rounded-full border border-[#E8E5DF] bg-white px-3 py-1 text-[11px] font-medium text-[#5F5C57]">
                   Curaduría Profesional
                 </span>
               </div>
@@ -141,20 +141,20 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                 Marcas dermatológicas y profesionales
               </h3>
 
-              <p className="mt-3 text-[14px] leading-[1.7] text-[#66635E]">
+              <p className="mt-3 text-[14px] leading-[1.7] text-[#5F5C57]">
                 Trabajamos exclusivamente con líneas internacionales de respaldo dermatológico:
                 bases hipoalergénicas HEMA-free, coloración protectora de enlaces y ceras botánicas
                 de baja temperatura.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-[#EAE4DC] pt-5">
+            <div className="mt-8 border-t border-[#E8E5DF] pt-5">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="font-serif text-[32px] leading-none font-medium text-[#C97F72]">
+                  <p className="font-serif text-[32px] leading-none font-medium text-[#7B9568]">
                     100%
                   </p>
-                  <p className="mt-1.5 text-[12px] leading-snug text-[#66635E]">
+                  <p className="mt-1.5 text-[12px] leading-snug text-[#5F5C57]">
                     Fórmulas originales y certificadas
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                   <p className="font-serif text-[32px] leading-none font-medium text-[#262626]">
                     0%
                   </p>
-                  <p className="mt-1.5 text-[12px] leading-snug text-[#66635E]">
+                  <p className="mt-1.5 text-[12px] leading-snug text-[#5F5C57]">
                     Formol o químicos agresivos
                   </p>
                 </div>
@@ -173,14 +173,14 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
           {/* Block 3 (Compact): Protocolos de Bioseguridad e Higiene */}
           <motion.div
             {...cardReveal(0.16)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#EAE4DC] bg-white p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
+            className="flex flex-col justify-between rounded-[24px] border border-[#E8E5DF] bg-[#FAF9F6] p-7 shadow-[0_12px_36px_-26px_rgba(38,38,38,0.12)] sm:p-8 lg:col-span-5"
           >
             <div>
               <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1EC] text-[#C97F72]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F6EE] text-[#7B9568]">
                   <ShieldCheck className="h-5 w-5" strokeWidth={1.7} />
                 </div>
-                <span className="rounded-full bg-[#FFF1EC] px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[#9E5649]">
+                <span className="rounded-full bg-[#F2F6EE] px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[#688057]">
                   Grado Clínico
                 </span>
               </div>
@@ -189,7 +189,7 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                 Protocolos de bioseguridad e higiene
               </h3>
 
-              <p className="mt-3 text-[14px] leading-[1.7] text-[#66635E]">
+              <p className="mt-3 text-[14px] leading-[1.7] text-[#5F5C57]">
                 Tu tranquilidad es innegociable. Cada herramienta metálica pasa por esterilización
                 en autoclave hospitalario y se abre en empaque sellado frente a ti.
               </p>
@@ -203,7 +203,7 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[#EAE4DC] bg-[#FAF8F5] px-3 py-1.5 text-[12px] font-medium text-[#66635E]"
+                  className="rounded-full border border-[#E8E5DF] bg-white px-3 py-1.5 text-[12px] font-medium text-[#5F5C57]"
                 >
                   {tag}
                 </span>
@@ -214,13 +214,13 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
           {/* Block 4 (Compact Wide): Diagnóstico Personalizado Antes de Cada Servicio */}
           <motion.div
             {...cardReveal(0.22)}
-            className="flex flex-col justify-between rounded-[24px] border border-[#F3D5CC] bg-[#FFF1EC]/80 p-7 sm:p-8 lg:col-span-7"
+            className="flex flex-col justify-between rounded-[24px] border border-[#DCE5D5] bg-[#F2F6EE]/85 p-7 sm:p-8 lg:col-span-7"
           >
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
               <div className="max-w-lg">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#F3B1A0]/50 bg-white/85 px-3 py-1">
-                  <Sparkles className="h-3.5 w-3.5 text-[#C97F72]" strokeWidth={1.8} />
-                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#9E5649] uppercase">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#7B9568]/30 bg-white/85 px-3 py-1">
+                  <Sparkles className="h-3.5 w-3.5 text-[#7B9568]" strokeWidth={1.8} />
+                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#688057] uppercase">
                     Diagnóstico Incluido
                   </span>
                 </div>
@@ -243,10 +243,10 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
                     priceRange: 'Diagnóstico incluido',
                   })
                 }
-                className="inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#F3B1A0]/70 bg-white px-4 py-2 text-[12.5px] font-medium text-[#9E5649] transition-all hover:border-[#C97F72] hover:bg-[#C97F72] hover:text-white active:scale-[0.98]"
+                className="inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#F3B09D] px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-12px_rgba(243,176,157,0.9)] transition-all hover:bg-[#E29782] active:scale-[0.98]"
               >
                 <span>Agendar evaluación</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.1} />
               </button>
             </div>
 
@@ -254,9 +254,9 @@ export default function SalonExperienceBento({ onBook }: SalonExperienceBentoPro
               {DIAGNOSIS_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-[18px] border border-white/80 bg-white/80 p-4 backdrop-blur-sm"
+                  className="rounded-[18px] border border-white/85 bg-white/90 p-4 backdrop-blur-sm"
                 >
-                  <span className="font-serif text-[20px] font-medium text-[#C97F72]">
+                  <span className="font-serif text-[20px] font-medium text-[#F3B09D]">
                     {item.step}
                   </span>
                   <p className="mt-1 text-[13.5px] font-semibold text-[#262626]">{item.title}</p>

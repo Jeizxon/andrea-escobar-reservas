@@ -20,7 +20,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#FAF8F5] text-[#262626]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#FAF9F6] text-[#262626]">
       <main className="w-full overflow-x-clip">
         {/* Portada inicial existente */}
         <HeroPortada />

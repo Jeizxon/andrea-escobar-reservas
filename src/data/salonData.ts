@@ -54,6 +54,16 @@ export interface BookingContext {
   lookImage?: string;
 }
 
+export const BRAND_INFO = {
+  fullName: 'Andrea Escobar — Arte y Cuidado',
+  name: 'ANDREA ESCOBAR',
+  tagline: 'ARTE Y CUIDADO',
+  whatsappDisplay: '324 373 8872',
+  whatsappUrl: 'https://wa.me/573243738872',
+  instagramHandle: '@andreaescobarsalon',
+  instagramUrl: 'https://instagram.com/andreaescobarsalon',
+} as const;
+
 export const MARQUEE_ITEMS = [
   'Especialistas en Belleza Integral',
   'Productos Profesionales',

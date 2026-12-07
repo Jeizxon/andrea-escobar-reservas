@@ -1,9 +1,10 @@
-import { Calendar, Check, CheckCircle2, Clock, Sparkles, X } from 'lucide-react';
+import { Calendar, Check, CheckCircle2, Clock, MessageCircle, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   AVAILABLE_DAYS,
   AVAILABLE_TIMES,
+  BRAND_INFO,
   SERVICE_AREAS,
   type BookingContext,
   type ServiceAreaId,
@@ -66,6 +67,12 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
   };
 
   const chosenDayObj = AVAILABLE_DAYS.find((d) => d.id === selectedDay) ?? AVAILABLE_DAYS[0];
+  const resolvedServiceLabel =
+    context?.serviceName ||
+    selectedAreas.map((id) => SERVICE_AREAS.find((a) => a.id === id)?.label).join(' + ');
+  const whatsappConfirmUrl = `${BRAND_INFO.whatsappUrl}?text=${encodeURIComponent(
+    `Hola ${BRAND_INFO.fullName}, soy ${clientName || 'una clienta'}. Quiero confirmar mi cita de ${resolvedServiceLabel} para el ${chosenDayObj.label} ${chosenDayObj.date} ${chosenDayObj.month} a las ${selectedTime}.${notes.trim() ? ` Notas: ${notes.trim()}` : ''}`,
+  )}`;
 
   return (
     <AnimatePresence>
@@ -74,7 +81,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
           className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-5"
           role="dialog"
           aria-modal="true"
-          aria-label="Reservar cita en Andrea Escobar Salón"
+          aria-label={`Reservar cita en ${BRAND_INFO.fullName}`}
         >
           {/* Backdrop */}
           <motion.div
@@ -91,14 +98,14 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative z-10 max-h-[92dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-[#EAE4DC] bg-[#FAF8F5] shadow-[0_28px_70px_-24px_rgba(38,38,38,0.35)] sm:rounded-[28px]"
+            className="relative z-10 max-h-[92dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-[#E8E5DF] bg-[#FAF9F6] shadow-[0_28px_70px_-24px_rgba(38,38,38,0.35)] sm:rounded-[28px]"
             style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
           >
             {/* Top Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EAE4DC] bg-[#FAF8F5]/95 px-6 py-4 backdrop-blur-md">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E8E5DF] bg-[#FAF9F6]/95 px-6 py-4 backdrop-blur-md">
               <div>
-                <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#C97F72] uppercase">
-                  Reserva en Línea · Andrea Escobar Salón
+                <p className="font-sans text-[10px] font-light tracking-[0.26em] text-[#7B9568] uppercase">
+                  {BRAND_INFO.name} · {BRAND_INFO.tagline}
                 </p>
                 <h3 className="mt-0.5 font-serif text-[25px] leading-tight font-medium text-[#262626]">
                   {confirmed
@@ -121,58 +128,66 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
             <div className="p-6">
               {confirmed ? (
                 <div className="py-4 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF1EC] text-[#C97F72]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F2F6EE] text-[#7B9568]">
                     <CheckCircle2 className="h-7 w-7" strokeWidth={1.7} />
                   </div>
 
                   <p className="mt-4 font-serif text-[28px] font-medium text-[#262626]">
                     ¡Gracias, {clientName}!
                   </p>
-                  <p className="mx-auto mt-2 max-w-sm text-[14px] leading-[1.65] text-[#66635E]">
+                  <p className="mx-auto mt-2 max-w-sm text-[14px] leading-[1.65] text-[#5F5C57]">
                     Hemos pre-confirmado tu espacio y te enviaremos los detalles y recordatorio por
                     WhatsApp al <span className="font-medium text-[#262626]">{clientPhone}</span>.
                   </p>
 
-                  <div className="mt-6 rounded-[20px] border border-[#EAE4DC] bg-white p-5 text-left">
-                    <div className="flex items-center justify-between border-b border-[#EAE4DC] pb-3">
-                      <span className="text-[11px] font-semibold tracking-[0.14em] text-[#B4695C] uppercase">
+                  <div className="mt-6 rounded-[20px] border border-[#E8E5DF] bg-white p-5 text-left">
+                    <div className="flex items-center justify-between border-b border-[#E8E5DF] pb-3">
+                      <span className="text-[11px] font-semibold tracking-[0.14em] text-[#B56854] uppercase">
                         Resumen de Reserva
                       </span>
-                      <span className="rounded-full bg-[#FFF1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#9E5649]">
+                      <span className="rounded-full bg-[#F2F6EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#688057]">
                         #AE-2048
                       </span>
                     </div>
                     <dl className="mt-3.5 space-y-2.5 text-[13.5px]">
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#66635E]">Servicio</dt>
+                        <dt className="text-[#5F5C57]">Servicio</dt>
                         <dd className="text-right font-medium text-[#262626]">
-                          {context?.serviceName ||
-                            selectedAreas
-                              .map((id) => SERVICE_AREAS.find((a) => a.id === id)?.label)
-                              .join(' + ')}
+                          {resolvedServiceLabel}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#66635E]">Fecha y hora</dt>
+                        <dt className="text-[#5F5C57]">Fecha y hora</dt>
                         <dd className="font-medium text-[#262626]">
                           {chosenDayObj.label} {chosenDayObj.date} {chosenDayObj.month} ·{' '}
                           {selectedTime}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#66635E]">Diagnóstico</dt>
-                        <dd className="font-medium text-[#B4695C]">Incluido sin costo</dd>
+                        <dt className="text-[#5F5C57]">Diagnóstico</dt>
+                        <dd className="font-medium text-[#7B9568]">Incluido sin costo</dd>
                       </div>
                     </dl>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="mt-6 w-full cursor-pointer rounded-full bg-[#C97F72] py-3 text-[14px] font-medium text-white shadow-[0_12px_26px_-12px_rgba(201,127,114,0.85)] transition-colors hover:bg-[#B4695C] active:scale-[0.98]"
-                  >
-                    Volver al catálogo
-                  </button>
+                  <div className="mt-6 flex flex-col gap-2.5">
+                    <a
+                      href={whatsappConfirmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7B9568] py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#688057] active:scale-[0.98]"
+                    >
+                      <MessageCircle className="h-4 w-4 text-[#F3B09D]" strokeWidth={2} />
+                      <span>Confirmar por WhatsApp ({BRAND_INFO.whatsappDisplay})</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="w-full cursor-pointer rounded-full bg-[#F3B09D] py-3 text-[14px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(243,176,157,0.9)] transition-colors hover:bg-[#E29782] active:scale-[0.98]"
+                    >
+                      Volver al catálogo
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -186,7 +201,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                           className="h-14 w-14 shrink-0 rounded-xl object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EC] text-[#C97F72]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FDF2EE] text-[#B56854]">
                           <Sparkles className="h-5 w-5" strokeWidth={1.7} />
                         </div>
                       )}
@@ -194,10 +209,10 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                         <p className="truncate font-serif text-[20px] leading-tight font-medium text-[#262626]">
                           {context.serviceName}
                         </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#66635E]">
+                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#5F5C57]">
                           {context.duration && (
                             <span className="inline-flex items-center gap-1">
-                              <Clock className="h-3 w-3 text-[#F3B1A0]" />
+                              <Clock className="h-3 w-3 text-[#F3B09D]" />
                               {context.duration}
                             </span>
                           )}
@@ -224,10 +239,10 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                             key={area.id}
                             type="button"
                             onClick={() => toggleArea(area.id)}
-                            className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-[13px] font-medium transition-all ${
+                            className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-[13px] font-semibold transition-all ${
                               active
-                                ? 'border-[#C97F72] bg-[#C97F72] text-white'
-                                : 'border-[#EAE4DC] bg-white text-[#66635E] hover:border-[#F3B1A0] hover:text-[#262626]'
+                                ? 'border-[#7B9568] bg-[#7B9568] text-white'
+                                : 'border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/60 hover:text-[#262626]'
                             }`}
                           >
                             {active && <Check className="h-3.5 w-3.5" strokeWidth={2.2} />}
@@ -253,8 +268,8 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                             onClick={() => setSelectedDay(day.id)}
                             className={`flex cursor-pointer flex-col items-center rounded-xl border py-2.5 transition-all ${
                               active
-                                ? 'border-[#C97F72] bg-[#FFF1EC] text-[#262626]'
-                                : 'border-[#EAE4DC] bg-white text-[#66635E] hover:border-[#F3B1A0]'
+                                ? 'border-[#7B9568] bg-[#F2F6EE] text-[#262626]'
+                                : 'border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/60'
                             }`}
                           >
                             <span className="text-[11px] uppercase">{day.label}</span>
@@ -273,10 +288,10 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                             key={time}
                             type="button"
                             onClick={() => setSelectedTime(time)}
-                            className={`cursor-pointer rounded-xl border py-2 text-[12.5px] font-medium transition-all ${
+                            className={`cursor-pointer rounded-xl border py-2 text-[12.5px] font-semibold transition-all ${
                               active
-                                ? 'border-[#C97F72] bg-[#C97F72] text-white'
-                                : 'border-[#EAE4DC] bg-white text-[#66635E] hover:border-[#F3B1A0] hover:text-[#262626]'
+                                ? 'border-[#7B9568] bg-[#7B9568] text-white'
+                                : 'border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/60 hover:text-[#262626]'
                             }`}
                           >
                             {time}
@@ -298,7 +313,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         placeholder="Tu nombre completo"
-                        className="w-full rounded-xl border border-[#EAE4DC] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#C97F72] focus:outline-none"
+                        className="w-full rounded-xl border border-[#E8E5DF] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#7B9568] focus:outline-none"
                       />
                       <input
                         type="tel"
@@ -306,7 +321,7 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         placeholder="WhatsApp / Teléfono"
-                        className="w-full rounded-xl border border-[#EAE4DC] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#C97F72] focus:outline-none"
+                        className="w-full rounded-xl border border-[#E8E5DF] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#7B9568] focus:outline-none"
                       />
                     </div>
                     <textarea
@@ -314,13 +329,13 @@ export default function BookingModal({ isOpen, context, onClose }: BookingModalP
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Cuéntanos si tienes alguna preferencia, referencia o evento especial (opcional)"
-                      className="w-full resize-none rounded-xl border border-[#EAE4DC] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#C97F72] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-[#E8E5DF] bg-white px-4 py-3 text-[13.5px] text-[#262626] placeholder:text-[#9A958E] focus:border-[#7B9568] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C97F72] py-3.5 text-[14px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(201,127,114,0.85)] transition-all duration-200 hover:bg-[#B4695C] active:scale-[0.98]"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F3B09D] py-3.5 text-[14px] font-bold text-white shadow-[0_12px_26px_-12px_rgba(243,176,157,0.95)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98]"
                   >
                     <Calendar className="h-4 w-4" strokeWidth={1.9} />
                     <span>Confirmar solicitud de cita</span>

@@ -45,16 +45,16 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
         transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, ease: EASE_OUT }}
         className="mx-auto max-w-2xl text-center"
       >
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B1A0]/50 bg-[#FFF1EC] px-3.5 py-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F3B1A0]" />
-          <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B4695C] uppercase">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B09D]/55 bg-[#FDF2EE] px-3.5 py-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F3B09D]" />
+          <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B56854] uppercase">
             Catálogo Integral
           </span>
         </div>
 
-        <h2 className="font-serif text-[36px] leading-[1.12] font-medium tracking-[-0.01em] text-[#262626] sm:text-[48px] lg:text-[54px]">
+        <h2 className="font-serif text-[36px] leading-[1.12] font-normal italic tracking-[-0.01em] text-[#262626] sm:text-[48px] lg:text-[54px]">
           Belleza cuidada en{' '}
-          <span className="italic font-normal text-[#C97F72]">cada especialidad</span>
+          <span className="text-[#7B9568]">cada especialidad</span>
         </h2>
 
         <p className="mt-4 text-[15px] leading-[1.7] text-[#66635E] sm:text-[16px]">
@@ -79,15 +79,15 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveAreaId(area.id)}
-                className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2.5 text-[12.5px] font-medium tracking-[0.01em] transition-colors duration-200 sm:px-7 sm:py-3 sm:text-[14px] ${
-                  isActive ? 'text-white' : 'text-[#66635E] hover:text-[#262626]'
+                className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-2.5 text-[12.5px] font-semibold tracking-[0.01em] transition-colors duration-200 sm:px-7 sm:py-3 sm:text-[14px] ${
+                  isActive ? 'text-white' : 'text-[#5F5C57] hover:text-[#262626]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeServiceTabIndicator"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#C97F72] shadow-[0_6px_18px_-8px_rgba(201,127,114,0.85)]"
+                    className="absolute inset-0 rounded-full bg-[#7B9568] shadow-[0_6px_18px_-8px_rgba(123,149,104,0.85)]"
                   />
                 )}
                 <span className="relative z-10">{area.label}</span>
@@ -133,29 +133,29 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
                 {group.services.map((service) => (
                   <article
                     key={service.id}
-                    className="group flex flex-col justify-between rounded-[20px] border border-[#EAE4DC] bg-white p-6 shadow-[0_10px_30px_-22px_rgba(38,38,38,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F3B1A0]/80 hover:shadow-[0_18px_40px_-24px_rgba(122,68,59,0.18)]"
+                    className="group flex flex-col justify-between rounded-[20px] border border-[#E8E5DF] bg-white p-6 shadow-[0_10px_30px_-22px_rgba(38,38,38,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F3B09D]/85 hover:shadow-[0_18px_40px_-24px_rgba(123,149,104,0.18)]"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <h4 className="font-serif text-[22px] leading-[1.2] font-medium text-[#262626] transition-colors group-hover:text-[#C97F72]">
+                        <h4 className="font-serif text-[22px] leading-[1.2] font-medium text-[#262626] transition-colors group-hover:text-[#7B9568]">
                           {service.name}
                         </h4>
                         {service.badge && (
-                          <span className="shrink-0 rounded-full bg-[#FFF1EC] px-2.5 py-1 text-[10px] font-semibold tracking-[0.1em] text-[#B4695C] uppercase">
+                          <span className="shrink-0 rounded-full bg-[#FDF2EE] px-2.5 py-1 text-[10px] font-semibold tracking-[0.1em] text-[#B56854] uppercase">
                             {service.badge}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-3 text-[13.5px] leading-[1.65] text-[#66635E]">
+                      <p className="mt-3 text-[13.5px] leading-[1.65] text-[#5F5C57]">
                         {service.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 border-t border-[#EAE4DC]/80 pt-4">
+                    <div className="mt-6 border-t border-[#E8E5DF]/80 pt-4">
                       <div className="flex items-center justify-between text-[13px]">
-                        <span className="inline-flex items-center gap-1.5 text-[#66635E]">
-                          <Clock className="h-3.5 w-3.5 text-[#F3B1A0]" strokeWidth={1.8} />
+                        <span className="inline-flex items-center gap-1.5 text-[#5F5C57]">
+                          <Clock className="h-3.5 w-3.5 text-[#F3B09D]" strokeWidth={1.8} />
                           {service.duration}
                         </span>
                         <span className="font-semibold tracking-[-0.01em] text-[#262626]">
@@ -166,10 +166,10 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
                       <button
                         type="button"
                         onClick={() => handleServiceBook(service)}
-                        className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#F3B1A0]/70 bg-[#FFF1EC]/85 px-4 py-2.5 text-[13px] font-medium text-[#9E5649] transition-all duration-200 hover:border-[#C97F72] hover:bg-[#C97F72] hover:text-white active:scale-[0.98]"
+                        className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F3B09D] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_22px_-12px_rgba(243,176,157,0.9)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98]"
                       >
                         <span>Reservar cita</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.9} />
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.1} />
                       </button>
                     </div>
                   </article>
@@ -186,32 +186,32 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
         whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, ease: EASE_OUT }}
-        className="relative mt-14 overflow-hidden rounded-[24px] border border-[#F0DCD6] bg-gradient-to-br from-[#FFF1EC] via-[#FFFFFF] to-[#FBF1EF] p-6 shadow-[0_18px_48px_-32px_rgba(122,68,59,0.2)] sm:mt-16 sm:p-9 lg:p-11"
+        className="relative mt-14 overflow-hidden rounded-[24px] border border-[#DCE5D5] bg-gradient-to-br from-[#F2F6EE] via-[#FFFFFF] to-[#FDF2EE] p-6 shadow-[0_18px_48px_-32px_rgba(38,38,38,0.16)] sm:mt-16 sm:p-9 lg:p-11"
       >
         <div
-          className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#F3B1A0]/20 blur-3xl"
+          className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#F3B09D]/20 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#C97F72]/12 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#7B9568]/15 blur-3xl"
           aria-hidden="true"
         />
 
         <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F3B1A0]/50 bg-white/85 px-3.5 py-1.5 backdrop-blur-sm">
-              <Layers className="h-3.5 w-3.5 text-[#C97F72]" strokeWidth={1.8} />
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-[#B4695C] uppercase">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#7B9568]/30 bg-white/85 px-3.5 py-1.5 backdrop-blur-sm">
+              <Layers className="h-3.5 w-3.5 text-[#7B9568]" strokeWidth={1.8} />
+              <span className="text-[11px] font-semibold tracking-[0.16em] text-[#7B9568] uppercase">
                 Paquetes y Asesoría Personalizada
               </span>
             </div>
 
-            <h3 className="mt-4 font-serif text-[30px] leading-[1.15] font-medium text-[#262626] sm:text-[38px]">
+            <h3 className="mt-4 font-serif text-[30px] leading-[1.15] font-normal italic text-[#262626] sm:text-[38px]">
               Combina varias áreas en{' '}
-              <span className="italic font-normal text-[#C97F72]">una sola visita</span>
+              <span className="text-[#7B9568]">una sola visita</span>
             </h3>
 
-            <p className="mt-3 max-w-xl text-[14.5px] leading-[1.7] text-[#66635E] sm:text-[15px]">
+            <p className="mt-3 max-w-xl text-[14.5px] leading-[1.7] text-[#5F5C57] sm:text-[15px]">
               ¿Tienes un evento, un viaje o simplemente quieres dedicarte una mañana completa?
               Coordinamos a nuestras especialistas en paralelo para optimizar tu tiempo y diseñar un
               paquete con tarifa preferencial.
@@ -228,13 +228,13 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
                     priceRange: 'Cotización preferencial',
                   })
                 }
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C97F72] px-6 py-3 text-[13.5px] font-medium text-white shadow-[0_12px_26px_-12px_rgba(201,127,114,0.85)] transition-all duration-200 hover:bg-[#B4695C] active:scale-[0.98]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F3B09D] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(243,176,157,0.95)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98]"
               >
-                <Sparkles className="h-4 w-4" strokeWidth={1.8} />
+                <Sparkles className="h-4 w-4" strokeWidth={2} />
                 <span>Diseñar mi paquete</span>
               </button>
 
-              <span className="text-[12.5px] text-[#66635E]">
+              <span className="text-[12.5px] text-[#5F5C57]">
                 Incluye diagnóstico integral sin costo adicional
               </span>
             </div>
@@ -244,9 +244,9 @@ export default function ServiceCatalog({ onBook }: ServiceCatalogProps) {
             {PACKAGE_HIGHLIGHTS.map((pkg) => (
               <div
                 key={pkg.name}
-                className="flex items-start gap-3.5 rounded-[16px] border border-[#EAE4DC]/90 bg-white/85 p-4 backdrop-blur-sm transition-colors hover:border-[#F3B1A0]/80"
+                className="flex items-start gap-3.5 rounded-[16px] border border-[#E8E5DF]/90 bg-white/90 p-4 backdrop-blur-sm transition-colors hover:border-[#F3B09D]/80"
               >
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#F3B1A0]" />
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#F3B09D]" />
                 <div>
                   <p className="font-serif text-[19px] leading-snug font-medium text-[#262626]">
                     {pkg.name}

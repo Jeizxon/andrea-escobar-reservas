@@ -73,19 +73,19 @@ export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps
         className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end"
       >
         <div className="max-w-xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B1A0]/50 bg-[#FFF1EC] px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F3B1A0]" />
-            <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B4695C] uppercase">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F3B09D]/55 bg-[#FDF2EE] px-3.5 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F3B09D]" />
+            <span className="text-[11px] font-semibold tracking-[0.18em] text-[#B56854] uppercase">
               Portafolio Real
             </span>
           </div>
 
-          <h2 className="font-serif text-[36px] leading-[1.12] font-medium tracking-[-0.01em] text-[#262626] sm:text-[46px] lg:text-[52px]">
+          <h2 className="font-serif text-[36px] leading-[1.12] font-normal italic tracking-[-0.01em] text-[#262626] sm:text-[46px] lg:text-[52px]">
             Inspiración creada en{' '}
-            <span className="italic font-normal text-[#C97F72]">nuestro salón</span>
+            <span className="text-[#7B9568]">nuestro salón</span>
           </h2>
 
-          <p className="mt-3 text-[14.5px] leading-[1.7] text-[#66635E] sm:text-[15.5px]">
+          <p className="mt-3 text-[14.5px] leading-[1.7] text-[#5F5C57] sm:text-[15.5px]">
             Explora resultados reales por especialidad. Selecciona cualquier look para agendar el
             procedimiento exacto con nuestro equipo.
           </p>
@@ -106,17 +106,17 @@ export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveFilter(option.id)}
-                className={`relative shrink-0 cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 sm:px-5 ${
+                className={`relative shrink-0 cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-200 sm:px-5 ${
                   isActive
                     ? 'text-white'
-                    : 'border border-[#EAE4DC] bg-white text-[#66635E] hover:border-[#F3B1A0] hover:text-[#262626]'
+                    : 'border border-[#E8E5DF] bg-white text-[#5F5C57] hover:border-[#7B9568]/50 hover:text-[#262626]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="portfolioFilterPill"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#C97F72] shadow-[0_6px_16px_-8px_rgba(201,127,114,0.85)]"
+                    className="absolute inset-0 rounded-full bg-[#7B9568] shadow-[0_6px_16px_-8px_rgba(123,149,104,0.85)]"
                   />
                 )}
                 <span className="relative z-10">{option.label}</span>
@@ -165,7 +165,7 @@ export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps
               {/* Hover Overlay (always visible softly on mobile touch devices, hover-revealed on desktop) */}
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#1F1E1C]/80 via-[#1F1E1C]/25 to-transparent p-5 opacity-100 transition-all duration-300 lg:bg-[#262626]/45 lg:opacity-0 lg:backdrop-blur-[2px] lg:group-hover:opacity-100">
                 <div className="translate-y-0 transition-transform duration-300 lg:translate-y-2 lg:group-hover:translate-y-0">
-                  <span className="inline-block rounded-full bg-[#C97F72]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase">
+                  <span className="inline-block rounded-full bg-[#7B9568]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase">
                     {item.categoryLabel}
                   </span>
 
@@ -178,7 +178,7 @@ export default function PortfolioGallery({ onSelectLook }: PortfolioGalleryProps
                   <button
                     type="button"
                     onClick={() => handleBookLook(item)}
-                    className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F3B1A0]/75 bg-[#C97F72]/85 px-3.5 py-2 text-[12.5px] font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-[#F3B1A0] hover:bg-[#F3B1A0] hover:text-[#2A151B] active:scale-[0.98]"
+                    className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3B09D] px-4 py-2 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(0,0,0,0.35)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98]"
                   >
                     <span>Quiero este look</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.9} />

@@ -48,8 +48,8 @@ export function HeroPortada() {
               aria-hidden="true"
               className="h-px w-6 bg-[#5E323D]/35 sm:w-9"
             />
-            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#4E2631] sm:text-[11px]">
-              Estudio de Belleza
+            <span className="font-sans text-[10px] font-light uppercase tracking-[0.32em] text-[#4E2631] sm:text-[11px]">
+              Arte y Cuidado
             </span>
             <span
               aria-hidden="true"

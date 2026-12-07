@@ -1,6 +1,6 @@
-import { Calendar, Clock, MapPin, MessageCircle } from 'lucide-react';
+import { Calendar, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import type { BookingContext } from '@/data/salonData';
+import { BRAND_INFO, type BookingContext } from '@/data/salonData';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -20,25 +20,25 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, ease: EASE_OUT }}
-          className="relative overflow-hidden rounded-[28px] border border-[#E8B8AC] bg-gradient-to-br from-[#C97F72] via-[#C27669] to-[#B4695C] px-6 py-12 text-center text-white shadow-[0_24px_60px_-32px_rgba(122,68,59,0.58)] sm:px-12 sm:py-16"
+          className="relative overflow-hidden rounded-[28px] border border-[#688057] bg-[#7B9568] px-6 py-12 text-center text-white shadow-[0_24px_60px_-32px_rgba(82,102,68,0.65)] sm:px-12 sm:py-16"
         >
           <div
-            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/12 blur-3xl"
+            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-[#F3B1A0]/35 blur-3xl"
+            className="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-[#F3B09D]/30 blur-3xl"
             aria-hidden="true"
           />
 
           <div className="relative mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/12 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.18em] text-white/95 uppercase backdrop-blur-sm">
               Reserva en línea 24/7
             </span>
 
-            <h2 className="mt-5 font-serif text-[36px] leading-[1.12] font-medium sm:text-[48px]">
+            <h2 className="mt-5 font-serif text-[36px] leading-[1.12] font-normal italic sm:text-[48px]">
               Tu próximo ritual de belleza{' '}
-              <span className="italic font-normal text-[#FBD2C6]">empieza hoy</span>
+              <span className="text-[#F3B09D]">empieza hoy</span>
             </h2>
 
             <p className="mt-4 text-[14.5px] leading-[1.7] text-white/90 sm:text-[16px]">
@@ -52,77 +52,73 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
                 onClick={() =>
                   onBook({
                     mode: 'single',
-                    serviceName: 'Cita en Andrea Escobar Salón',
+                    serviceName: `Cita en ${BRAND_INFO.fullName}`,
                   })
                 }
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#7A443B] shadow-[0_12px_28px_-12px_rgba(74,34,28,0.3)] transition-all duration-200 hover:bg-[#FFF1EC] active:scale-[0.98] sm:w-auto"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F3B09D] px-7 py-3.5 text-[14px] font-bold text-white shadow-[0_12px_28px_-12px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-[#E29782] active:scale-[0.98] sm:w-auto"
               >
-                <Calendar className="h-4 w-4 text-[#C97F72]" strokeWidth={1.9} />
+                <Calendar className="h-4 w-4 text-white" strokeWidth={2.1} />
                 <span>Agendar mi cita ahora</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  onBook({
-                    mode: 'package',
-                    serviceName: 'Asesoría para Paquete Integral',
-                  })
-                }
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/40 bg-white/12 px-6 py-3.5 text-[14px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/22 active:scale-[0.98] sm:w-auto"
+              <a
+                href={BRAND_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/40 bg-white/12 px-6 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/22 active:scale-[0.98] sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.8} />
-                <span>Armar paquete personalizado</span>
-              </button>
+                <MessageCircle className="h-4 w-4 text-[#F3B09D]" strokeWidth={2} />
+                <span>WhatsApp · {BRAND_INFO.whatsappDisplay}</span>
+              </a>
             </div>
           </div>
         </motion.div>
       </section>
 
-      {/* Minimalist Boutique Footer */}
+      {/* Brand Footer (Strong Sage Green #7B9568) */}
       <footer
-        className="border-t border-[#EAE4DC] bg-[#FAF8F5]"
+        className="border-t border-[#688057] bg-[#7B9568] text-white"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <div className="flex items-baseline gap-2">
-                <span className="font-serif text-[26px] font-medium text-[#262626]">
-                  Andrea Escobar
+              <div className="flex flex-col">
+                <span className="font-sans text-[20px] font-light tracking-[0.28em] text-white uppercase sm:text-[22px]">
+                  {BRAND_INFO.name}
                 </span>
-                <span className="text-[10px] font-medium tracking-[0.24em] text-[#C97F72] uppercase">
-                  Salón
+                <span className="mt-1 font-sans text-[11px] font-light tracking-[0.34em] text-[#F3B09D] uppercase">
+                  {BRAND_INFO.tagline}
                 </span>
               </div>
-              <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-[#66635E]">
+              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/85">
                 Estudio boutique de belleza integral especializado en uñas, cabello, depilación y
                 maquillaje con enfoque dermatológico y atención a medida.
               </p>
             </div>
 
             <div className="md:col-span-3">
-              <p className="text-[11px] font-semibold tracking-[0.18em] text-[#262626] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#F3B09D] uppercase">
                 Explorar
               </p>
-              <ul className="mt-3.5 space-y-2.5 text-[13.5px] text-[#66635E]">
+              <ul className="mt-3.5 space-y-2.5 text-[13.5px] text-white/85">
                 <li>
-                  <a href="#servicios" className="transition-colors hover:text-[#C97F72]">
+                  <a href="#servicios" className="transition-colors hover:text-[#F3B09D]">
                     Catálogo de Servicios
                   </a>
                 </li>
                 <li>
-                  <a href="#experiencia" className="transition-colors hover:text-[#C97F72]">
+                  <a href="#experiencia" className="transition-colors hover:text-[#F3B09D]">
                     La Experiencia del Salón
                   </a>
                 </li>
                 <li>
-                  <a href="#portafolio" className="transition-colors hover:text-[#C97F72]">
+                  <a href="#portafolio" className="transition-colors hover:text-[#F3B09D]">
                     Portafolio de Looks
                   </a>
                 </li>
                 <li>
-                  <a href="#testimonios" className="transition-colors hover:text-[#C97F72]">
+                  <a href="#testimonios" className="transition-colors hover:text-[#F3B09D]">
                     Testimonios
                   </a>
                 </li>
@@ -130,59 +126,73 @@ export default function FooterCTA({ onBook }: FooterCTAProps) {
             </div>
 
             <div className="md:col-span-4">
-              <p className="text-[11px] font-semibold tracking-[0.18em] text-[#262626] uppercase">
-                Horarios & Ubicación
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#F3B09D] uppercase">
+                Contacto & Horarios
               </p>
-              <ul className="mt-3.5 space-y-3 text-[13.5px] text-[#66635E]">
+              <ul className="mt-3.5 space-y-3 text-[13.5px] text-white/85">
+                <li>
+                  <a
+                    href={BRAND_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F3B09D]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
+                    <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>
+                  </a>
+                </li>
                 <li className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B1A0]" strokeWidth={1.7} />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
                   <span>Lun a Sáb · 9:00 AM – 7:30 PM (Atención con cita previa)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B1A0]" strokeWidth={1.7} />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F3B09D]" strokeWidth={1.8} />
                   <span>Zona Boutique · Estacionamiento privado para clientas</span>
                 </li>
               </ul>
 
-              <div className="mt-5 flex items-center gap-2.5">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <a
-                  href="#servicios"
-                  aria-label="Instagram de Andrea Escobar Salón"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F3B1A0]/60 bg-white text-[#9E5649] transition-colors hover:border-[#C97F72] hover:bg-[#FFF1EC] hover:text-[#C97F72]"
+                  href={BRAND_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram ${BRAND_INFO.instagramHandle}`}
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 text-[12px] font-medium text-white transition-colors hover:border-[#F3B09D] hover:bg-white/20"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.7"
+                    strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5 text-[#F3B09D]"
                     aria-hidden="true"
                   >
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                   </svg>
+                  <span>{BRAND_INFO.instagramHandle}</span>
                 </a>
+
                 <button
                   type="button"
                   onClick={() => onBook({ mode: 'single' })}
                   aria-label="Reservar cita en línea"
-                  className="group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#F3B1A0]/70 bg-[#FFF1EC]/85 px-3.5 text-[12px] font-medium text-[#9E5649] transition-colors hover:border-[#C97F72] hover:bg-[#C97F72] hover:text-white active:scale-[0.98]"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#F3B09D] px-4 text-[12px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(0,0,0,0.3)] transition-colors hover:bg-[#E29782] active:scale-[0.98]"
                 >
-                  <Calendar
-                    className="h-3.5 w-3.5 text-[#C97F72] transition-colors group-hover:text-white"
-                    strokeWidth={1.8}
-                  />
+                  <Calendar className="h-3.5 w-3.5 text-white" strokeWidth={2.1} />
                   <span>Agenda 24/7</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#EAE4DC] pt-6 text-[12px] text-[#66635E] sm:flex-row">
-            <p>© {new Date().getFullYear()} Andrea Escobar Salón. Todos los derechos reservados.</p>
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-6 text-[12px] text-white/80 sm:flex-row">
+            <p>
+              © {new Date().getFullYear()} {BRAND_INFO.fullName}. Todos los derechos reservados.
+            </p>
             <p>Belleza integral con intención y cuidado.</p>
           </div>
         </div>

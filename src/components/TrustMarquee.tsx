@@ -6,11 +6,11 @@ export default function TrustMarquee() {
   return (
     <section
       id="inicio-continuacion"
-      aria-label="Diferenciales de Andrea Escobar Salón"
-      className="relative overflow-hidden border-y border-[#EAE4DC] bg-[#FFFFFF]/80 py-4 sm:py-5"
+      aria-label="Diferenciales de Andrea Escobar — Arte y Cuidado"
+      className="relative overflow-hidden border-y border-[#688057] bg-[#7B9568] py-4 sm:py-5"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#FAF8F5] to-transparent sm:w-24" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#FAF8F5] to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#7B9568] to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#7B9568] to-transparent sm:w-24" />
 
       <div className="animate-editorial-marquee items-center">
         {[0, 1].map((trackIndex) => (
@@ -21,11 +21,11 @@ export default function TrustMarquee() {
           >
             {repeatedItems.map((item, idx) => (
               <div key={`${trackIndex}-${idx}`} className="flex items-center">
-                <span className="px-5 text-[11px] font-medium tracking-[0.2em] text-[#66635E] uppercase sm:px-7 sm:text-[12px]">
+                <span className="px-5 text-[11px] font-medium tracking-[0.22em] text-white uppercase sm:px-7 sm:text-[12px]">
                   {item}
                 </span>
                 <span
-                  className="inline-block h-1.5 w-1.5 rotate-45 rounded-[1px] bg-[#F3B1A0]"
+                  className="inline-block h-1.5 w-1.5 rotate-45 rounded-[1px] bg-[#F3B09D]"
                   aria-hidden="true"
                 />
               </div>
